@@ -17,5 +17,5 @@
 ## Project
 - LiPo battery replacement for AIWA PB-3
 - Target: 68×17.8×8mm
-- Stack: KiCad, OpenSCAD, PlantUML
+- Stack: KiCad, OpenSCAD, PlantUML, AsciiDoc
 - CI: GitHub Actions + KiBot
