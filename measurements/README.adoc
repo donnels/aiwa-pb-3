@@ -7,7 +7,7 @@ ifndef::flag-book[]
 endif::[]
 ifdef::flag-book[]
 :imagesdir-save: {imagesdir}
-:imagesdir: measurements
+:imagesdir: results/docs/assets
 endif::[]
 
 This directory holds every measurement photo, caliper log, and derived dimension used to build the PB-3 models.

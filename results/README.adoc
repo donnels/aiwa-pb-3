@@ -5,11 +5,6 @@ ifndef::flag-book[]
 :sectnums:
 :sectnumlevels: 5
 endif::[]
-ifdef::flag-book[]
-:imagesdir-save: {imagesdir}
-:imagesdir: results
-endif::[]
-
 This directory contains generated outputs. Do not edit these files by
 hand. They prove what the automated tools checked. They do not prove
 that a battery pack is safe to install.
@@ -25,18 +20,12 @@ container commands in `.github/workflows/build.yml` locally.
 
 == Mechanical Checks
 
-.`pb3-pack` fit-check render
-image::cad/pb3-pack.png[]
-
 `cad/pb3-pack.stl` is the printable gauge block for the 68×17.8×8mm
 outline and 52×15×6mm cell cavity measured in `measurements/README.adoc`.
 A print that fits the original PB-3 bay confirms the mechanical envelope
 before any PCB is fabricated. `kicad/pb3-replacement-board.svg` and the
 `kicad/fabrication/` gerbers/drill/position files are what a fabricator
 needs to build the board that has to fit inside that same envelope.
-
-.`pb3-fit-check` render: real board (green) inside the measured envelope (transparent)
-image::cad/pb3-fit-check.png[]
 
 `cad/pb3-fit-check.stl` is the digital counterpart to the `pb3-pack`
 print test: `cad/pb3-replacement-board.stl` (converted from
@@ -79,6 +68,3 @@ on a known-good sample project first.
   container-based render pipeline.
 
 //END OF DOC
-ifdef::flag-book[]
-:imagesdir: {imagesdir-save}
-endif::[]

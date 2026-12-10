@@ -1,8 +1,7 @@
 = trimesh Container
 
-`python:3.12-slim` + `trimesh` + `numpy`. Converts the KiCad board GLB
-export to an OpenSCAD-ready STL, for the mechanical fit-check described
-in `openscad/README.adoc`.
+`python:3.12-slim` + `trimesh` + `numpy` + Pillow. Converts the KiCad
+board GLB to STL and prepares small images for the assembled PDF.
 
 == Why
 
@@ -24,3 +23,5 @@ docker run --rm -v "$PWD":/w -w /w aiwa-pb3-trimesh \
 
 * `Dockerfile` — the image.
 * `convert-glb-to-stl.py` — the conversion script, run as the container's entrypoint target.
+* `prepare-doc-images.py` — writes 1200px copies to
+  `results/docs/assets/` without changing original evidence images.

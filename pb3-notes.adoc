@@ -98,8 +98,7 @@ Baseline design: **1S LiPo 500mAh + buck converter regulated at 2.0V** matching 
 include::openscad/pb3-pack.scad[]
 ----
 
-.output image
-image::results/cad/pb3-pack.png[]
+The rendered fit gauge is shown in the Mechanical Design section.
 
 == Living CAD + Automation
 * `openscad/pb3-pack.scad` is the print gauge. Version is embossed on the block so prints always tell you which assumption set they follow.

@@ -4,14 +4,6 @@ ifndef::flag-book[]
 :toclevels: 3
 :sectnums:
 endif::[]
-ifdef::flag-book[]
-:imagesdir-save: {imagesdir}
-:imagesdir: results/kicad
-endif::[]
-ifndef::flag-book[]
-:imagesdir: ../results/kicad
-endif::[]
-
 This is the toolchain check. It came before the PB-3 design.
 
 The `batteryPack` example is known-good. It proves that KiCad,
@@ -54,20 +46,14 @@ Learn these first:
 
 == Outputs
 
-.Schematic
-image::batteryPack-schematic.svg[]
+Generated previews are in `results/kicad/`:
 
-.PCB top
-image::batteryPack-pcb-top.svg[]
-
-.PCB bottom
-image::batteryPack-pcb-bottom.svg[]
+* `batteryPack-schematic.svg`
+* `batteryPack-pcb-top.svg`
+* `batteryPack-pcb-bottom.svg`
 
 See the current workflow in `.github/workflows/build.yml` for the
 canonical commands. Do not copy old troubleshooting snippets from
 this page; CI commands are the source of truth.
 
 //END OF DOC
-ifdef::flag-book[]
-:imagesdir: {imagesdir-save}
-endif::[]

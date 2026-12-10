@@ -4,7 +4,7 @@
 :sectnums:
 :sectnumlevels: 5
 :flag-book: true
-:imagesdir:
+:imagesdir: results/docs/assets
 
 USB-C rechargeable LiPo replacement for the AIWA PB-3/PB-4 battery pack.
 

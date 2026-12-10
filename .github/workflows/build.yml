@@ -146,6 +146,8 @@ jobs:
       - name: Build AsciiDoc
         run: |
           mkdir -p results/docs
+          docker run --rm -v "$PWD":/w -w /w aiwa-pb3-trimesh \
+            /w/containers/trimesh/prepare-doc-images.py
           [[ "$DEBUG" == "true" ]] && echo "=== Finding .asciidoc files ==="
           [[ "$DEBUG" == "true" ]] && find . -name '*.asciidoc'
           for f in $(find . -name '*.asciidoc'); do

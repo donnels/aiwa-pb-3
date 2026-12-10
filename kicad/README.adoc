@@ -7,7 +7,7 @@ ifndef::flag-book[]
 endif::[]
 ifdef::flag-book[]
 :imagesdir-save: {imagesdir}
-:imagesdir: results/kicad
+:imagesdir: results/docs/assets
 endif::[]
 ifndef::flag-book[]
 :imagesdir: ../results/kicad

@@ -7,7 +7,7 @@ ifndef::flag-book[]
 endif::[]
 ifdef::flag-book[]
 :imagesdir-save: {imagesdir}
-:imagesdir: research
+:imagesdir: results/docs/assets
 endif::[]
 
 Before any CAD or schematic work started, this project collected evidence:
