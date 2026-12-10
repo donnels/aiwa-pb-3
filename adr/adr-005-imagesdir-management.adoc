@@ -13,15 +13,19 @@ README.asciidoc assembles multiple `.adoc` fragments that contain images. Each f
 Problem: image paths break when included.
 
 Example:
-- `images/README.adoc` contains `image::diagram.png[]`
-- Standalone: works (PNG is local)
-- Included in root README: fails (looks for `diagram.png` in root, not `images/`)
+- `images/README.adoc` contains `image::diagram.png[]`.
+- Standalone: reads from `../results/diagrams/`.
+- Included: reads from `results/diagrams/`.
 
 Need: conditional `:imagesdir:` that adapts to context without breaking either mode.
 
 == Decision
 
 Use `:flag-book:` to conditionally manage `:imagesdir:`.
+
+Generated files live in `results/` (ADR-007). Standalone fragments use
+paths such as `../results/kicad`; the assembled book uses
+`results/kicad`.
 
 **Main document (README.asciidoc):**
 
@@ -38,7 +42,11 @@ Use `:flag-book:` to conditionally manage `:imagesdir:`.
 ----
 //ifdef::flag-book[]
 //:imagesdir-save: {imagesdir}
-//:imagesdir: <subdirectory>
+//:imagesdir: results/<subdirectory>
+//endif::[]
+//
+//ifndef::flag-book[]
+//:imagesdir: ../results/<subdirectory>
 //endif::[]
 //
 //... content with images ...

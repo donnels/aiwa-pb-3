@@ -75,7 +75,7 @@ jobs:
           PY
           [[ "$DEBUG" == "true" ]] && echo "=== Generated KiCad outputs ==="
           [[ "$DEBUG" == "true" ]] && find . -name "kibot_errors.filter" -o -name "*.pdf" -o -name "*.svg" | grep -v docs/
-      - name: Render KiCad 3D (STEP, GLB, photorealistic renders)
+      - name: Render KiCad 3D and orthographic previews
         run: |
           mkdir -p results/kicad results/cad
           docker run --rm -v "$PWD":/w -w /w/kicad "$IMG_KICAD3D" \
@@ -85,6 +85,9 @@ jobs:
           docker run --rm -v "$PWD":/w -w /w/kicad "$IMG_KICAD3D" \
             kicad-cli pcb render --output /w/results/kicad/pb3-replacement-render-top.png \
               --quality high --side top --width 1200 --height 900 pb3-replacement.kicad_pcb
+          docker run --rm -v "$PWD":/w -w /w/kicad "$IMG_KICAD3D" \
+            kicad-cli pcb render --output /w/results/kicad/pb3-replacement-render-bottom.png \
+              --quality high --side bottom --width 1200 --height 900 pb3-replacement.kicad_pcb
           docker run --rm -v "$PWD":/w -w /w/kicad "$IMG_KICAD3D" \
             kicad-cli pcb render --output /w/results/kicad/pb3-replacement-render-iso.png \
               --quality high --side top --perspective --rotate 25,0,135 --floor \
@@ -161,7 +164,6 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           [[ "$DEBUG" == "true" ]] && echo "=== Adding all generated files ==="
           git add results/
-          find kicad-hello-world -name "*.pdf" -o -name "*.svg" -o -name "*.txt" -o -name "*.pos" | xargs -r git add
           [[ "$DEBUG" == "true" ]] && echo "=== Git status ==="
           [[ "$DEBUG" == "true" ]] && git status
           git diff --cached --quiet || (git commit -m "ci: render all outputs [skip ci]" && git push)

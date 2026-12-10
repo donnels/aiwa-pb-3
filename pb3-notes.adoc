@@ -2,7 +2,7 @@
 // PB-3 Reverse-Engineering Notebook
 // Included in README.asciidoc
 // Do not render standalone
-// This file lives at repo root and its image paths (e.g. openscad/pb3-pack.png)
+// This file lives at repo root and generated image paths use results/.
 // are already root-relative, so no imagesdir save/override/restore is needed here.
 ifndef::flag-book[]
 :toc: right
@@ -24,7 +24,7 @@ Build a present-day PB-3 pack that wakes an AIWA HS-PC202MII. That deck is the p
 |High. Need one more sample to average tolerance.
 
 |Electrical interface
-|Two-pin keyed blade plus PB-4 top pads. Clone pack shows 3.67 V LiPo feeding a converter that outputs 2.41 V on the blades; wiring solders directly to the IC pins.footnote:s2g[] HS-PC202MII schematic is unavailable, so reverse engineering relies on photos and continuity tests once the clone arrives.
+|Two-pin keyed blade plus PB-4 top pads. Clone pack shows 3.67 V LiPo feeding a converter that outputs 2.41 V on the blades; wiring solders directly to the IC pins.footnote:s2g[Rossoe et al., "Rechargeable battery replacement for AIWA PB-3 / PB-4," Stereo2Go forums, Sep 2023–Apr 2025. Offline copy: `research/Rechargeable battery replacement for AIWA PB-3 _ PB-4 _ Stereo2Go forums.html`.] HS-PC202MII schematic is unavailable, so the interface relies on photos, original pack labels, and continuity tests.
 |Low. Need deck-side schematic to confirm charge routine and pinout.
 
 |Chemistry and capacity
@@ -39,7 +39,7 @@ Build a present-day PB-3 pack that wakes an AIWA HS-PC202MII. That deck is the p
 == Research Findings
 
 === Stereo2Go thread highlights
-* AliExpress PB-3/PB-4 USB-C pack runs £14, lists 900 mAh, hides 500 mAh LiPo, spits 3.67 V raw and 2.41 V at the blades.footnote:s2g[Rossoe et al., "Rechargeable battery replacement for AIWA PB-3 / PB-4," Stereo2Go forums, Sep 2023–Apr 2025. Offline copy: `research/Rechargeable battery replacement for AIWA PB-3 _ PB-4 _ Stereo2Go forums.html`. Original URL: https://stereo2go.com/forums/threads/rechargeable-battery-replacement-for-aiwa-pb-3-pb-4.9025/]
+* AliExpress PB-3/PB-4 USB-C pack runs £14, lists 900 mAh, hides 500 mAh LiPo, spits 3.67 V raw and 2.41 V at the blades.footnote:s2g[]
 * Shell size is 68 mm × 17.8 mm × 8 mm. Battery cavity maxes at 52 mm × 15 mm × 6 mm, so 500 mAh is the ceiling until cells improve.footnote:s2g[]
 * 3D printed case flexes, screw bosses die fast, only top contacts get plating.footnote:s2g[]
 * Pack leads land right on converter pins. Bare copper hovers over inductors. No strain relief.footnote:s2g[]
@@ -99,7 +99,7 @@ include::openscad/pb3-pack.scad[]
 ----
 
 .output image
-image::openscad/pb3-pack.png[]
+image::results/cad/pb3-pack.png[]
 
 == Living CAD + Automation
 * `openscad/pb3-pack.scad` is the print gauge. Version is embossed on the block so prints always tell you which assumption set they follow.
@@ -164,7 +164,7 @@ TPS62200 board until Stage 2 or the bench confirms it too.
 *Functional*
 * Charge through USB-C. Log voltage and current curves.
 * Run a hungry deck like HS-PX505. Verify buck holds 2.0V ±0.1V during FF/REW.
-* Measure output with multimeter: target 2.0V (orig PB-3) or 2.4V (clone default).
+* Measure output with a multimeter: target 2.0V ±0.1V.
 
 *Safety*
 * Bake at 40 °C ambient. Keep silicon <85 °C.

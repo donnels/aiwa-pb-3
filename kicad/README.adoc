@@ -7,7 +7,10 @@ ifndef::flag-book[]
 endif::[]
 ifdef::flag-book[]
 :imagesdir-save: {imagesdir}
-:imagesdir: kicad
+:imagesdir: results/kicad
+endif::[]
+ifndef::flag-book[]
+:imagesdir: ../results/kicad
 endif::[]
 
 `pb3-replacement.kicad_pro` (with its `.kicad_sch`/`.kicad_pcb`) is the
@@ -259,9 +262,10 @@ Alongside the fabrication outputs (gerbers, drill, position files),
 * `pb3-replacement.glb` — binary glTF, converted to
   `results/cad/pb3-replacement-board.stl` by the `containers/trimesh`
   container (rescale, re-axis, re-origin — see its README).
-* `pb3-replacement-render-top.png` / `-render-iso.png` — raytraced PCB
-  renders. These show copper, board, and installed 3D models only where
-  the KiCad container's model library provides them.
+* `pb3-replacement-render-top.png`, `-render-bottom.png`, and
+  `-render-iso.png` — raytraced PCB previews. These show copper, board,
+  and installed 3D models only where the KiCad container's model
+  library provides them.
 
 .Isometric render of the replacement board
 image::pb3-replacement-render-iso.png[]

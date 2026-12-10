@@ -1,0 +1,37 @@
+= ADR-007: Centralize Generated Results
+
+Date: 2026-12-10 +
+Status: Accepted +
+Supersedes: ADR-001
+
+== Context
+
+Generated files drifted into source directories and `results/`.
+The same diagram or model appeared twice. The workflow and book could
+show different copies.
+
+== Decision
+
+Keep editable source beside the feature. Keep all generated files under
+`results/`. The build workflow is the only canonical way to produce
+those files.
+
+== Alternatives
+
+*Adjacent outputs*::
+- Easy local links
+- Duplicates and stale copies
+- Unclear which file CI published
+
+*Ignore generated files*::
+- Smaller repository
+- Requires tooling to inspect the project
+- Bad fit for this visual reverse-engineering workbook
+
+== Implications
+
++ One output location
++ Fewer binary duplicates
++ CI and GitHub Pages use the same files
+- Subdocument image links need conditional `:imagesdir:` paths
+- Generated files still add repository size

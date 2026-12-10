@@ -4,14 +4,28 @@
 :sectnums:
 :sectnumlevels: 5
 :flag-book: true
+:imagesdir:
 
 USB-C rechargeable LiPo replacement for the AIWA PB-3/PB-4 battery pack.
 
 [NOTE]
 ====
 This is a personal project, not affiliated with or endorsed by AIWA.
-This is my first outing with KICAD and PCB design; forgive stupidity and ignorance.
+This is a first KiCad project. The PCB passes electrical checks, but it
+still needs bench testing before connection to a Walkman.
 ====
+
+== Project Status
+
+* *Research and measurements:* done
+* *Schematic and routed PCB:* done
+* *KiCad ERC/DRC:* clean
+* *Fabrication package:* link:results/kicad/pb3-replacement-fab.zip[download ZIP]
+* *Physical completion:* pending reusable AIWA blade insert and shell
+* *Electrical safety:* pending charge, load, temperature, and protection bench tests
+
+The board is ready for a prototype fabrication run. The complete pack
+is not ready for deck installation.
 
 == Specs
 
@@ -19,25 +33,22 @@ This is my first outing with KICAD and PCB design; forgive stupidity and ignoran
 | Parameter | Original PB-3 | This Design
 | Chemistry | Lead-acid | LiPo
 | Cell voltage | 2V | 3.7V nominal
-| Output voltage | 2V | 2.0V (adjustable 2.0-2.4V)
-| Capacity | 470mAh | 500-1500mAh
-| Charging | Proprietary | USB-C 5V
+| Output voltage | 2V | 2.0V regulated
+| Capacity | 470mAh | 500mAh target
+| Charging | Proprietary | USB-C 5V, 500mA CC/CV
 |===
 
 == Safety
 
-* Buck DC-DC steps 3.7V → 2.4V
+* Buck DC-DC steps the 1S LiPo rail to 2.0V
 * **OVP (Zener/TVS)** clamps output <3V if buck fails
 * DW01A+FS8205A BMS: OV/UV/OC protection
 
 == How This Book Is Built
 
-This README is a step-by-step training example: it walks from raw
-research to a working, physically- and electrically-compliant battery
-pack, including the toolchain checks done along the way. Every step below
-is its own `README.adoc` in its own directory, assembled here with
-`include::` and `leveloffset` — nothing is a link, so the whole story
-reads top to bottom in one document.
+This book is the learning path for a KiCad beginner. It records each
+decision from measurements to source files, checks, and generated
+outputs. Each step is one `README.adoc`, included here in order.
 
 . *Research* — collect teardown photos, forum knowledge, and IC datasheets.
 . *Measurements* — caliper the original pack and derive the mechanical envelope.
@@ -46,7 +57,12 @@ reads top to bottom in one document.
 . *Mechanical Design* — OpenSCAD fit-check model of the envelope.
 . *Circuit Design & Emulation* — KiCad schematic, component selection, ngspice model.
 . *Architecture Diagrams* — PlantUML system diagrams.
-. *Results & Compliance* — generated evidence that the design fits and works.
+. *Results* — generated files, checks, limits, and the remaining tests.
+
+To inspect the design in KiCad, open
+`kicad/pb3-replacement.kicad_pro`. Open
+`kicad-hello-world/batteryPack.kicad_pro` first if you are new to the
+KiCad project workflow.
 
 == Step 1: Research
 
@@ -93,9 +109,8 @@ include::adr/README.adoc[leveloffset=+2]
 
 == Containerized builds
 
-Every step in the `Build` workflow runs in a container — OpenSCAD,
-PlantUML, KiCad, AsciiDoc, ngspice, and the GLB→STL board conversion.
-Nothing installs directly on the runner. Generated renders, diagrams,
-fabrication files, simulation logs, and documents are committed under
-`results/`. Locally-built images (ngspice, trimesh) and their Dockerfiles
-live in `containers/`, each with its own README.
+Every step in the `Build` workflow runs in a container. KiCad, OpenSCAD,
+PlantUML, AsciiDoc, and ngspice sources remain in their feature
+directories. Generated files have one home: `results/`. The workflow
+is the canonical build recipe. Container definitions live in
+`containers/`.

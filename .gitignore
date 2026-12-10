@@ -1,0 +1,9 @@
+# KiCad editor state
+**/*.kicad_prl
+**/*.lck
+**/~*.lck
+fp-info-cache
+
+# Local build scratch
+build/
+**/build/

@@ -95,7 +95,7 @@ BUCK --> OUT : 2.0V       // explicit output
 
 *Versionable structure:*
 ```diff
-- BUCK --> OUT : 2.4V
+- BUCK --> OUT : 2.0V
 + BUCK --> OUT : 2.0V  // git diff shows intent change
 ```
 

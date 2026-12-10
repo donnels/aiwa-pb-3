@@ -20,9 +20,9 @@ resolvable `lib_id`s (see "Circuit Emulation" → Stage 2 in
 produces a real netlist from it. Full ngspice simulation of that netlist
 is still partial: passives (`R`/`L`/`C`) resolve automatically, but the
 IC symbols (`U1`/`U2`/`Q1`/`U3`) need `Sim.Device`/`Sim.Pins`/`Sim.Model`
-fields added per-symbol, and two of those parts (DW01A, and the
-FS8205A/DMG9926UDM substitute) have no public SPICE model to attach
-regardless — this container does not run that simulation yet. See
+fields added per-symbol, and two of those parts (DW01A and FS8205A)
+have no public SPICE model to attach regardless. This container does
+not run that simulation yet. See
 `kicad/README.adoc` for the exact remaining steps.
 
 == Build & Run

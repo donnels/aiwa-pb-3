@@ -23,7 +23,7 @@ jobs:
       - Convert board GLB → *.stl (for the OpenSCAD fit-check)
       - Render OpenSCAD → *.stl, *.png
       - Render PlantUML → *.svg, *.png
-      - Build AsciiDoc → docs/*.{html,pdf}
+      - Build AsciiDoc → results/docs/*.{html,pdf}
       - Commit all outputs
 ----
 
@@ -91,6 +91,6 @@ Jobs = parallelism or isolation. This is a **pipeline**: KiCad → OpenSCAD → 
 All tools follow same structure:
 1. Find source files
 2. Render with Docker container
-3. Output next to source
+3. Write generated files under `results/`
 
 Final step adds all outputs, commits once.

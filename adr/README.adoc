@@ -81,6 +81,8 @@ include::adr-005-imagesdir-management.adoc[leveloffset=+2]
 
 include::adr-006-single-job-render-pipeline.adoc[leveloffset=+2]
 
+include::adr-007-centralize-generated-results.adoc[leveloffset=+2]
+
 == Free Training & Docs
 
 * https://github.com/adr/madr[MADR — Markdown Architectural Decision

@@ -56,33 +56,34 @@ assembled clone pack next to a host deck.
 
 == Component Datasheets
 
-Three IC families recur across the clone teardowns and this project's own
-design in `kicad/README.adoc`. Each datasheet is archived here so the
-component choice can be checked against real electrical limits instead of
-guesswork.
+These datasheets explain the clone boards. The final PB-3 design uses
+some of the same protection parts but substitutes other charger and
+buck ICs; see `kicad/README.adoc` for the fabricated design.
 
-CN3058E — LiPo linear charger::
+CN3058E — charger observed on the clone::
 `1811141710_Consonance-Elec-CN3058E_C83278.pdf`. Single-cell Li-ion/LiPo
 linear charge management IC, SOT-23-6. Takes 5V USB-C input, delivers
 CC/CV charging to the cell, and is the kind of part visible on the clone
 PCB feeding the pouch cell in `PB-S5a.jpg`. Selected for its small
 footprint and simple external component count (a handful of passives),
-matching the tight 68×17.8×8mm enclosure.
+matching the tight 68×17.8×8mm enclosure. The final board uses TP4056
+instead because its pinout and available package were easier to verify.
 
-DW01x — battery protection IC::
+DW01x — battery protection IC used by the clone and final board::
 `DW01x-DS-17_EN.pdf`. Pairs with a dual N-MOSFET (e.g. FS8205A) to form a
 discrete battery management system: overvoltage, undervoltage, and
 overcurrent/short-circuit cutoff on the cell tabs. Chosen over relying on
 the charger IC alone, so the pack still fails safe if the charger or buck
 stage misbehaves.
 
-TPS61023 — DC-DC regulator::
+TPS61023 — DC-DC regulator observed on the clone::
 `tps61023.pdf`. SOT-23-6 DC-DC IC used to regulate the raw ~3.7V cell rail
-down to the 2.0–2.4V the deck expects, with the feedback resistor pair
+down to the clone's 2.0–2.4V output, with the feedback resistor pair
 setting the output voltage — a higher resistor lowers the output. The
 forum thread's own swap goes 100kΩ (PB-S5 clone's 2.4V default) to 120kΩ
 (2.1V); reaching this project's 2.0V target extrapolates to a resistor
-above 120kΩ. Its behavioral model stands in for the buck stage in
+above 120kΩ. The final board uses TPS62200DBV with a datasheet-derived
+30kΩ/10kΩ divider. A behavioral model stands in for the buck stage in
 `kicad/pb3-architecture-sizing.cir`, described in the circuit design and
 emulation step (Stage 1).
 
