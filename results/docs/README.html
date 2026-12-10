@@ -699,7 +699,7 @@ still needs bench testing before connection to a Walkman.</p>
 <p><strong>Fabrication package:</strong> <a href="results/kicad/pb3-replacement-fab.zip">download ZIP</a></p>
 </li>
 <li>
-<p><strong>Physical completion:</strong> 5×1mm contacts modeled; shell and contact wear pending</p>
+<p><strong>Physical completion:</strong> 9.2×1.5mm contacts modeled; shell and wear pending</p>
 </li>
 <li>
 <p><strong>Electrical safety:</strong> pending charge, load, temperature, and protection bench tests</p>
@@ -1115,23 +1115,27 @@ references for reading the ICs cited above.</p>
 <div class="ulist">
 <ul>
 <li>
-<p>strip length: 5.0mm</p>
+<p>strip length: 9.2mm</p>
 </li>
 <li>
-<p>strip width: 1.0mm</p>
+<p>strip width: 1.5mm</p>
 </li>
 <li>
-<p>gap: 0.16mm</p>
+<p>gap: approximately 1.0mm</p>
 </li>
 <li>
-<p>center-to-center pitch: 1.16mm</p>
+<p>center-to-center pitch: approximately 2.5mm</p>
+</li>
+<li>
+<p>placement: 9mm from the left short edge and 1mm from the upper long edge</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>The 5.0mm length is the on-screen microscope scale. Width and gap are
-pixel-derived from that scale. <code>J2</code> on the PCB therefore uses two
-5×1mm exposed F.Cu pads on a 1.16mm pitch.</p>
+<p>The 5mm microscope scale calibrates the dimensions. <code>J2</code> uses two
+9.2×1.5mm exposed F.Cu pads on a 2.5mm pitch. The first pad begins at
+109mm from the board origin along the long axis and 1mm down from the
+upper long edge.</p>
 </div>
 </div>
 <div class="sect3">
@@ -1347,8 +1351,8 @@ measurements against a printed test fit.</p>
 <p>Scan or caliper a donor shell. Build a STEP model for interference checks.</p>
 </li>
 <li>
-<p>First revision uses two exposed PCB contact strips: 5×1mm each,
-1.16mm pitch. Long-term wear and shell retention still require a
+<p>First revision uses two exposed PCB contact strips: 9.2×1.5mm each,
+2.5mm pitch. Long-term wear and shell retention still require a
 physical test.</p>
 </li>
 <li>
@@ -1976,9 +1980,10 @@ tied to VBUS.</p>
 against Fortune Semiconductor datasheet DW01A-DS-12_EN Rev 1.2, Section 6.</p>
 </li>
 <li>
-<p><code>J2</code> (deck contacts): two exposed 5×1mm F.Cu pads on 1.16mm pitch,
+<p><code>J2</code> (deck contacts): two exposed 9.2×1.5mm F.Cu pads on 2.5mm pitch,
 measured from <code>measurements/capture_20261210_133259.jpg</code>. The pads
-use a 0.15mm local clearance and 0.6mm vias to the routed B.Cu nets.
+start 9mm from the left short edge and 1mm from the upper long edge.
+They use a 0.15mm local clearance and vias to the routed B.Cu nets.
 Order ENIG or another wear-resistant finish; bare HASL copper is not a
 suitable long-term spring-contact surface.</p>
 </li>
@@ -2198,7 +2203,7 @@ imported into the same envelope model. The board fitting entirely
 inside the transparent walls confirms the KiCad layout matches the
 physically-verified envelope. It does not include the pouch cell or
 printed shell. The deck contact geometry is represented by two
-5×1mm F.Cu pads.</p>
+9.2×1.5mm F.Cu pads on 2.5mm pitch.</p>
 </div>
 <div class="paragraph">
 <p><code>kicad/pb3-replacement.step</code> and <code>.glb</code> are raw board exports for MCAD
@@ -3826,7 +3831,7 @@ is the canonical build recipe. Container definitions live in
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-10 13:44:46 UTC
+Last updated 2026-12-10 14:41:49 UTC
 </div>
 </div>
 </body>

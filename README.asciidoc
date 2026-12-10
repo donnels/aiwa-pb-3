@@ -21,7 +21,7 @@ still needs bench testing before connection to a Walkman.
 * *Schematic and routed PCB:* done
 * *KiCad ERC/DRC:* clean
 * *Fabrication package:* link:results/kicad/pb3-replacement-fab.zip[download ZIP]
-* *Physical completion:* 5×1mm contacts modeled; shell and contact wear pending
+* *Physical completion:* 9.2×1.5mm contacts modeled; shell and wear pending
 * *Electrical safety:* pending charge, load, temperature, and protection bench tests
 
 The board is ready for a prototype fabrication run. The complete pack

@@ -89,8 +89,8 @@ Baseline design: **1S LiPo 500mAh + buck converter regulated at 2.0V** matching 
 == Mechanical Considerations
 * Stay inside the original outline so the bay latch still works. 0.8 mm FR-4 maximizes cell room.
 * Scan or caliper a donor shell. Build a STEP model for interference checks.
-* First revision uses two exposed PCB contact strips: 5×1mm each,
-  1.16mm pitch. Long-term wear and shell retention still require a
+* First revision uses two exposed PCB contact strips: 9.2×1.5mm each,
+  2.5mm pitch. Long-term wear and shell retention still require a
   physical test.
 * Rough CAD now lives in `openscad/pb3-pack.scad` (OpenSCAD). Dimensions trace back to `measurements/IMG_9373.jpeg`–`IMG_9385.jpeg` plus the Stereo2Go thread captured in `research/`.
 

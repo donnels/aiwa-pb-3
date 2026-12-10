@@ -34,7 +34,7 @@ imported into the same envelope model. The board fitting entirely
 inside the transparent walls confirms the KiCad layout matches the
 physically-verified envelope. It does not include the pouch cell or
 printed shell. The deck contact geometry is represented by two
-5×1mm F.Cu pads.
+9.2×1.5mm F.Cu pads on 2.5mm pitch.
 
 `kicad/pb3-replacement.step` and `.glb` are raw board exports for MCAD
 and 3D tools. They contain component models only when the KiCad 3D model

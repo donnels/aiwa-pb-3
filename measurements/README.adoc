@@ -66,14 +66,16 @@ image::capture_20261210_133259.jpg[]
 
 The contact pair measures approximately:
 
-* strip length: 5.0mm
-* strip width: 1.0mm
-* gap: 0.16mm
-* center-to-center pitch: 1.16mm
+* strip length: 9.2mm
+* strip width: 1.5mm
+* gap: approximately 1.0mm
+* center-to-center pitch: approximately 2.5mm
+* placement: 9mm from the left short edge and 1mm from the upper long edge
 
-The 5.0mm length is the on-screen microscope scale. Width and gap are
-pixel-derived from that scale. `J2` on the PCB therefore uses two
-5×1mm exposed F.Cu pads on a 1.16mm pitch.
+The 5mm microscope scale calibrates the dimensions. `J2` uses two
+9.2×1.5mm exposed F.Cu pads on a 2.5mm pitch. The first pad begins at
+109mm from the board origin along the long axis and 1mm down from the
+upper long edge.
 
 == Free Training & Docs
 
