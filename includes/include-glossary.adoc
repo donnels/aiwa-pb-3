@@ -1,6 +1,6 @@
 3D-Printed Shell:: Visible in the clone pack imagery; screw bosses strip quickly and connector windows flex, motivating a reinforced replacement.
 BMS (Battery Management System):: Protection circuitry (OV/UV/current/short) placed at the cell level. Candidates include DW01A+FS8205A dual MOSFET protection.
-Buck Converter:: DC-DC stage that steps LiPo 3.7V down to 2.0V output. SOT-23-6 IC with 2.2µH inductor, feedback resistor sets output voltage.
+Buck Converter:: DC-DC stage that steps LiPo 3.7V down to 2.0V output. TPS62200 SOT-23-5 with 10µH inductor and a 30kΩ/10kΩ feedback divider.
 OVP (Overvoltage Protection):: Zener diode or TVS clamp (<3V) that protects deck if buck converter fails, preventing raw cell voltage damage.
 Embossed Gauge Block:: `openscad/pb3-pack.scad` solid used for quick printer fit checks; surface text "v0.1" tells which measurement set was used.
 FR-4:: 0.8 mm fiberglass substrate specified for the new PCB to maximize internal volume.

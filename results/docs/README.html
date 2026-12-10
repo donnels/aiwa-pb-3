@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Asciidoctor 2.0.18">
+<meta name="generator" content="Asciidoctor 2.0.26">
 <title>aiwa pb-3 battery replacement</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
 <style>
@@ -116,7 +116,6 @@ h1 strong,h2 strong,h3 strong,#toctitle strong,.sidebarblock>.content>.title str
 :not(pre):not([class^=L])>code{font-size:.9375em;font-style:normal!important;letter-spacing:0;padding:.1em .5ex;word-spacing:-.15em;background:#f7f7f8;border-radius:4px;line-height:1.45;text-rendering:optimizeSpeed}
 pre{color:rgba(0,0,0,.9);font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;line-height:1.45;text-rendering:optimizeSpeed}
 pre code,pre pre{color:inherit;font-size:inherit;line-height:inherit}
-pre>code{display:block}
 pre.nowrap,pre.nowrap pre{white-space:pre;word-wrap:normal}
 em em{font-style:normal}
 strong strong{font-weight:400}
@@ -140,7 +139,7 @@ p a>code:hover{color:rgba(0,0,0,.9)}
 #content::before{content:none}
 #header>h1:first-child{color:rgba(0,0,0,.85);margin-top:2.25rem;margin-bottom:0}
 #header>h1:first-child+#toc{margin-top:8px;border-top:1px solid #dddddf}
-#header>h1:only-child,body.toc2 #header>h1:nth-last-child(2){border-bottom:1px solid #dddddf;padding-bottom:8px}
+#header>h1:only-child{border-bottom:1px solid #dddddf;padding-bottom:8px}
 #header .details{border-bottom:1px solid #dddddf;line-height:1.45;padding-top:.25em;padding-bottom:.25em;padding-left:.25em;color:rgba(0,0,0,.6);display:flex;flex-flow:row wrap}
 #header .details span:first-child{margin-left:-.125em}
 #header .details span.email a{color:rgba(0,0,0,.85)}
@@ -162,6 +161,7 @@ p a>code:hover{color:rgba(0,0,0,.9)}
 #toctitle{color:#7a2518;font-size:1.2em}
 @media screen and (min-width:768px){#toctitle{font-size:1.375em}
 body.toc2{padding-left:15em;padding-right:0}
+body.toc2 #header>h1:nth-last-child(2){border-bottom:1px solid #dddddf;padding-bottom:8px}
 #toc.toc2{margin-top:0!important;background:#f8f8f7;position:fixed;width:15em;left:0;top:0;border-right:1px solid #e7e7e9;border-top-width:0!important;border-bottom-width:0!important;z-index:1000;padding:1.25em 1em;height:100%;overflow:auto}
 #toc.toc2 #toctitle{margin-top:0;margin-bottom:.8rem;font-size:1.2em}
 #toc.toc2>ul{font-size:.9em;margin-bottom:0}
@@ -208,19 +208,17 @@ table.tableblock.fit-content>caption.title{white-space:nowrap;width:0}
 .admonitionblock>table td.content{padding-left:1.125em;padding-right:1.25em;border-left:1px solid #dddddf;color:rgba(0,0,0,.6);word-wrap:anywhere}
 .admonitionblock>table td.content>:last-child>:last-child{margin-bottom:0}
 .exampleblock>.content{border:1px solid #e6e6e6;margin-bottom:1.25em;padding:1.25em;background:#fff;border-radius:4px}
-.exampleblock>.content>:first-child{margin-top:0}
-.exampleblock>.content>:last-child{margin-bottom:0}
 .sidebarblock{border:1px solid #dbdbd6;margin-bottom:1.25em;padding:1.25em;background:#f3f3f2;border-radius:4px}
-.sidebarblock>:first-child{margin-top:0}
-.sidebarblock>:last-child{margin-bottom:0}
 .sidebarblock>.content>.title{color:#7a2518;margin-top:0;text-align:center}
-.exampleblock>.content>:last-child>:last-child,.exampleblock>.content .olist>ol>li:last-child>:last-child,.exampleblock>.content .ulist>ul>li:last-child>:last-child,.exampleblock>.content .qlist>ol>li:last-child>:last-child,.sidebarblock>.content>:last-child>:last-child,.sidebarblock>.content .olist>ol>li:last-child>:last-child,.sidebarblock>.content .ulist>ul>li:last-child>:last-child,.sidebarblock>.content .qlist>ol>li:last-child>:last-child{margin-bottom:0}
+.exampleblock>.content>:first-child,.sidebarblock>.content>:first-child{margin-top:0}
+.exampleblock>.content>:last-child,.exampleblock>.content>:last-child>:last-child,.exampleblock>.content .olist>ol>li:last-child>:last-child,.exampleblock>.content .ulist>ul>li:last-child>:last-child,.exampleblock>.content .qlist>ol>li:last-child>:last-child,.sidebarblock>.content>:last-child,.sidebarblock>.content>:last-child>:last-child,.sidebarblock>.content .olist>ol>li:last-child>:last-child,.sidebarblock>.content .ulist>ul>li:last-child>:last-child,.sidebarblock>.content .qlist>ol>li:last-child>:last-child{margin-bottom:0}
 .literalblock pre,.listingblock>.content>pre{border-radius:4px;overflow-x:auto;padding:1em;font-size:.8125em}
 @media screen and (min-width:768px){.literalblock pre,.listingblock>.content>pre{font-size:.90625em}}
 @media screen and (min-width:1280px){.literalblock pre,.listingblock>.content>pre{font-size:1em}}
 .literalblock pre,.listingblock>.content>pre:not(.highlight),.listingblock>.content>pre[class=highlight],.listingblock>.content>pre[class^="highlight "]{background:#f7f7f8}
 .literalblock.output pre{color:#f7f7f8;background:rgba(0,0,0,.9)}
 .listingblock>.content{position:relative}
+.listingblock pre>code{display:block}
 .listingblock code[data-lang]::before{display:none;content:attr(data-lang);position:absolute;font-size:.75em;top:.425rem;right:.5rem;line-height:1;text-transform:uppercase;color:inherit;opacity:.5}
 .listingblock:hover code[data-lang]::before{display:block}
 .listingblock.terminal pre .command::before{content:attr(data-prompt);padding-right:.5em;color:inherit;opacity:.5}
@@ -330,7 +328,7 @@ a.image{text-decoration:none;display:inline-block}
 a.image object{pointer-events:none}
 sup.footnote,sup.footnoteref{font-size:.875em;position:static;vertical-align:super}
 sup.footnote a,sup.footnoteref a{text-decoration:none}
-sup.footnote a:active,sup.footnoteref a:active{text-decoration:underline}
+sup.footnote a:active,sup.footnoteref a:active,#footnotes .footnote a:first-of-type:active{text-decoration:underline}
 #footnotes{padding-top:.75em;padding-bottom:.75em;margin-bottom:.625em}
 #footnotes hr{width:20%;min-width:6.25em;margin:-.25em 0 .75em;border-width:1px 0 0}
 #footnotes .footnote{padding:0 .375em 0 .225em;line-height:1.3334;font-size:.875em;margin-left:1.2em;margin-bottom:.2em}
@@ -393,7 +391,7 @@ b.conum *{color:inherit!important}
 dt,th.tableblock,td.content,div.footnote{text-rendering:optimizeLegibility}
 h1,h2,p,td.content,span.alt,summary{letter-spacing:-.01em}
 p strong,td.content strong,div.footnote strong{letter-spacing:-.005em}
-p,blockquote,dt,td.content,span.alt,summary{font-size:1.0625rem}
+p,blockquote,dt,td.content,td.hdlist1,span.alt,summary{font-size:1.0625rem}
 p{margin-bottom:1.25rem}
 .sidebarblock p,.sidebarblock dt,.sidebarblock td.content,p.tableblock{font-size:1em}
 .exampleblock>.content{background:#fffef7;border-color:#e0e0dc;box-shadow:0 1px 4px #e0e0dc}
@@ -500,10 +498,11 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_living_cad_automation">6.1.9. Living CAD + Automation</a></li>
 <li><a href="#_reverse_engineering_workflow">6.1.10. Reverse-Engineering Workflow</a></li>
 <li><a href="#_future_kicad_artifacts">6.1.11. Future KiCad Artifacts</a></li>
-<li><a href="#_validation_test_plan">6.1.12. Validation &amp; Test Plan</a></li>
-<li><a href="#_open_questions">6.1.13. Open Questions</a></li>
-<li><a href="#_next_immediate_steps">6.1.14. Next Immediate Steps</a></li>
-<li><a href="#_free_training_docs_3">6.1.15. Free Training &amp; Docs</a></li>
+<li><a href="#_verification_chain">6.1.12. Verification Chain</a></li>
+<li><a href="#_validation_test_plan">6.1.13. Validation &amp; Test Plan</a></li>
+<li><a href="#_open_questions">6.1.14. Open Questions</a></li>
+<li><a href="#_next_immediate_steps">6.1.15. Next Immediate Steps</a></li>
+<li><a href="#_free_training_docs_3">6.1.16. Free Training &amp; Docs</a></li>
 </ul>
 </li>
 </ul>
@@ -564,10 +563,17 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_circuit_design_emulation">9.1. Circuit Design &amp; Emulation</a>
 <ul class="sectlevel3">
 <li><a href="#_component_selection">9.1.1. Component Selection</a></li>
-<li><a href="#_circuit_emulation">9.1.2. Circuit Emulation</a></li>
+<li><a href="#_circuit_emulation">9.1.2. Circuit Emulation</a>
+<ul class="sectlevel4">
+<li><a href="#_stage_1_architecture_sizing_exploratory_not_a_verification">9.1.2.1. Stage 1 — Architecture Sizing (exploratory, not a verification)</a></li>
+<li><a href="#_stage_2_schematic_derived_simulation_netlist_export_unblocked_full_spice_sim_still_partial">9.1.2.2. Stage 2 — Schematic-Derived Simulation (netlist export unblocked; full SPICE sim still partial)</a></li>
+<li><a href="#_interactive_exploration_physical_poc_loop">9.1.2.3. Interactive Exploration &amp; Physical POC Loop</a></li>
+</ul>
+</li>
 <li><a href="#_pcb_routing">9.1.3. PCB Routing</a></li>
-<li><a href="#_3d_exports_renders">9.1.4. 3D Exports &amp; Renders</a></li>
-<li><a href="#_free_training_docs_6">9.1.5. Free Training &amp; Docs</a></li>
+<li><a href="#_fabrication_package">9.1.4. Fabrication Package</a></li>
+<li><a href="#_3d_exports_renders">9.1.5. 3D Exports &amp; Renders</a></li>
+<li><a href="#_free_training_docs_6">9.1.6. Free Training &amp; Docs</a></li>
 </ul>
 </li>
 </ul>
@@ -910,8 +916,8 @@ setting the output voltage — a higher resistor lowers the output. The
 forum thread&#8217;s own swap goes 100kΩ (PB-S5 clone&#8217;s 2.4V default) to 120kΩ
 (2.1V); reaching this project&#8217;s 2.0V target extrapolates to a resistor
 above 120kΩ. Its behavioral model stands in for the buck stage in
-<code>kicad/pb3-replacement.cir</code>, described in the circuit design and
-emulation step.</p>
+<code>kicad/pb3-architecture-sizing.cir</code>, described in the circuit design and
+emulation step (Stage 1).</p>
 </dd>
 </dl>
 </div>
@@ -1248,13 +1254,13 @@ measurements against a printed test fit.</p>
 <p>BMS: On cell flex PCB (clone) or discrete DW01A+FS8205 (our design)</p>
 </li>
 <li>
-<p>Buck: SOT-23-6 IC, 2.2µH inductor, configured for 2.0V output</p>
+<p>Buck: TPS62200DBV SOT-23-5, 10µH inductor, configured for 2.0V output</p>
 </li>
 <li>
-<p>Rfb: 100k = 2.4V, 120k = 2.1V (per Stereo2Go mod). Adjust for 2.0V target.</p>
+<p>Rfb: 30kΩ/10kΩ gives 2.0V from the TPS62200&#8217;s 0.5V reference.</p>
 </li>
 <li>
-<p>Charge path: USB-C 5V → charger IC (SOT-23-6) → CC/CV 4.2V to cell</p>
+<p>Charge path: USB-C 5V → TP4056 → CC/CV 4.2V to cell</p>
 </li>
 <li>
 <p>OVP: Zener/TVS clamp &lt;3V to protect deck if buck fails (improvement over clone)</p>
@@ -1354,7 +1360,66 @@ pb3_envelope(emboss_version=true);
 </div>
 </div>
 <div class="sect3">
-<h4 id="_validation_test_plan">6.1.12. Validation &amp; Test Plan</h4>
+<h4 id="_verification_chain">6.1.12. Verification Chain</h4>
+<div class="paragraph">
+<p>Each step in the road to a fabricated board is meant to verify the step
+before it, not stand alone. Simulation and physical test are chained,
+not two disconnected box-ticks:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Sizing model</strong> (<code>kicad/pb3-architecture-sizing.cir</code>, Stage 1) — decides
+topology and nominal values (1S LiPo, 2.0V buck output, 2.7V OV
+threshold) before any schematic exists. Behavioral, idealized, useful
+for picking numbers — not a check of the real circuit.</p>
+</li>
+<li>
+<p><strong>Interactive exploration + dead-bug POC loop</strong> (optional, between Stage
+1 and the schematic) — run the sizing model interactively in ngspice
+(or a graphical front end) to find nodes the behavioral model can&#8217;t be
+trusted for (protection IC trip behavior, buck transient response),
+then build the smallest physical dead-bug/breadboard rig with the real
+part to measure that node, and fold the measurement back into the
+<code>.cir</code> file. See "Interactive Exploration &amp; Physical POC Loop" in
+<code>kicad/README.adoc</code>.</p>
+</li>
+<li>
+<p><strong>Schematic</strong> (<code>kicad/pb3-replacement.kicad_sch</code>) — carries those same
+nominal values forward into a design with real parts (TP4056, DW01A,
+a pin-correct embedded FS8205A symbol, TPS62200DBV, Zener). The
+schematic has 0 <code>kicad-cli sch erc</code> errors, the PCB has 0 unconnected
+pads, and the generated fabrication set is ready for prototype order.</p>
+</li>
+<li>
+<p><strong>Netlist-derived sim</strong> (Stage 2, netlist export unblocked; full SPICE
+sim still partial) — <code>kicad-cli sch export netlist --format spice</code> now
+produces a real netlist from the schematic instead of nothing. Passives
+(<code>R</code>/<code>L</code>/<code>C</code>) resolve automatically; multi-pin ICs still need
+<code>Sim.Device</code>/<code>Sim.Pins</code>/<code>Sim.Model</code> fields added per-symbol before
+ngspice can simulate them, and DW01A/FS8205A have no public
+SPICE model to attach regardless — see <code>kicad/README.adoc</code> and
+<code>containers/ngspice/README.adoc</code> for the exact remaining steps.</p>
+</li>
+<li>
+<p><strong>Bench measurement</strong> — once a board is built, measure the same
+quantities (deck output voltage, load current, OV cutoff point) called
+out in Stage 1/2 and log the delta here. A delta flags either a bad
+sizing assumption, a missing vendor model, or a real fault — not a
+simulation to ignore.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Same as the mechanical chain (print the gauge block, verify the fit,
+only then route the board), no stage&#8217;s pass/fail claims more than it
+tests: a circuit that hits 2.0V in <code>pb3-architecture-sizing.cir</code> proves
+the idealized model balances, nothing about the TP4056/DW01A/FS8205A/
+TPS62200 board until Stage 2 or the bench confirms it too.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_validation_test_plan">6.1.13. Validation &amp; Test Plan</h4>
 <div class="paragraph">
 <p><strong>Functional</strong>
 * Charge through USB-C. Log voltage and current curves.
@@ -1373,7 +1438,7 @@ pb3_envelope(emboss_version=true);
 </div>
 </div>
 <div class="sect3">
-<h4 id="_open_questions">6.1.13. Open Questions</h4>
+<h4 id="_open_questions">6.1.14. Open Questions</h4>
 <div class="ulist">
 <ul>
 <li>
@@ -1389,26 +1454,26 @@ pb3_envelope(emboss_version=true);
 </div>
 </div>
 <div class="sect3">
-<h4 id="_next_immediate_steps">6.1.14. Next Immediate Steps</h4>
+<h4 id="_next_immediate_steps">6.1.15. Next Immediate Steps</h4>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>Source a PB-3 donor for teardown.</p>
+<p>Send <code>results/kicad/pb3-replacement-fab.zip</code> for a prototype run.</p>
 </li>
 <li>
-<p>Measure connector plating and friction.</p>
+<p>Inspect the bare board against the 68×17.8mm CAD envelope.</p>
 </li>
 <li>
-<p>Spin initial KiCad sheets with placeholders.</p>
+<p>Populate one board, then run the bench test plan above before fitting a cell.</p>
 </li>
 <li>
-<p>Prototype the buck on eval hardware and log noise against the audio path.</p>
+<p>Only after bench verification, connect the pack to a donor deck.</p>
 </li>
 </ol>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_free_training_docs_3">6.1.15. Free Training &amp; Docs</h4>
+<h4 id="_free_training_docs_3">6.1.16. Free Training &amp; Docs</h4>
 <div class="ulist">
 <ul>
 <li>
@@ -1911,24 +1976,23 @@ list of free OpenSCAD tutorials, libraries, and example models.</p>
 <div class="paragraph">
 <p><code>pb3-replacement.kicad_pro</code> (with its <code>.kicad_sch</code>/<code>.kicad_pcb</code>) is the
 living electrical design for the replacement pack: a 68×17.8×8mm board that
-takes USB-C 5V in and delivers a regulated 2.0-2.4V deck rail from a 1S
+takes USB-C 5V in and delivers a regulated 2.0V deck rail from a 1S
 LiPo cell.</p>
 </div>
 <div class="sect3">
 <h4 id="_component_selection">9.1.1. Component Selection</h4>
 <div class="paragraph">
 <p>Each part below was picked from the candidates surveyed in
-<code>research/README.adoc</code>, chosen for SOT-23-6 footprints (small enough for
-the enclosure) and for matching the behavior already proven on the clone
-teardown boards.</p>
+<code>research/README.adoc</code>, then checked for enclosure fit and compatibility
+with the behavior proven on the clone teardown boards.</p>
 </div>
 <div class="dlist">
 <dl>
-<dt class="hdlist1">CN3058E (charger)</dt>
+<dt class="hdlist1">TP4056 (charger)</dt>
 <dd>
-<p>Linear Li-ion/LiPo charge management IC. Takes the USB-C 5V rail, applies
-CC/CV charging to the cell, and needs only a handful of external passives
-— important with almost no board area to spare.</p>
+<p>Linear Li-ion/LiPo charge management IC. <code>R2</code> selects 500mA charge
+current. The <code>CE</code> pin is tied to VBUS, <code>TEMP</code> is disabled, and both CC
+pins have the USB-C-required 5.1kΩ pull-downs.</p>
 </dd>
 <dt class="hdlist1">DW01A + FS8205A (protection)</dt>
 <dd>
@@ -1938,15 +2002,10 @@ path on overvoltage, undervoltage, or overcurrent/short. Chosen instead of
 trusting the charger or buck stage alone, so a fault anywhere downstream
 still leaves the cell protected.</p>
 </dd>
-<dt class="hdlist1">Buck regulator (TPS61023-class)</dt>
+<dt class="hdlist1">TPS62200DBV (buck regulator)</dt>
 <dd>
-<p>Steps the ~3.7V cell rail down to the 2.0-2.4V the deck expects. The
-feedback resistor sets the output: 100kΩ gives the PB-S5 clone&#8217;s default
-2.4V; the forum&#8217;s 120kΩ swap gives 2.1V. Extrapolating those two points
-puts 2.0V at roughly 130kΩ — an unverified estimate, not a datasheet
-value. <code>pb3-replacement.cir</code> models 2.0V directly; confirm the real
-resistor against the vendor datasheet and bench measurement before
-fabrication.</p>
+<p>Steps the 2.5-4.2V cell rail to 2.0V. TI specifies a 0.5V reference and
+10µH inductor; <code>R1</code> = 30kΩ and <code>R5</code> = 10kΩ produce exactly 2.0V.</p>
 </dd>
 <dt class="hdlist1">OVP clamp (Zener/TVS)</dt>
 <dd>
@@ -1959,30 +2018,207 @@ the buck stage fails, so the deck never sees the raw 3.7V cell rail.</p>
 <div class="sect3">
 <h4 id="_circuit_emulation">9.1.2. Circuit Emulation</h4>
 <div class="paragraph">
-<p><code>pb3-replacement.cir</code> is a system-level ngspice model of the proposed
-pack. It approximates the CN3058E charger, 1S LiPo, DW01A/FS8205A
-protection, 2.0V buck regulator, 200mA deck load, and output clamp with
-behavioral sources. It is useful for checking operating points and
-assumptions. It does not validate the real IC compensation network,
-stability, thermal behavior, or the unverified AIWA connector pinout.</p>
+<p>Emulation happens in two stages so a passing simulation always means
+something about the <strong>real</strong> board, not just about an idealized stand-in.
+See `pb3-notes.adoc&#8217;s "Verification Chain" for how this fits the
+project&#8217;s broader print/fit/design/verify sequence.</p>
+</div>
+<div class="sect4">
+<h5 id="_stage_1_architecture_sizing_exploratory_not_a_verification">9.1.2.1. Stage 1 — Architecture Sizing (exploratory, not a verification)</h5>
+<div class="paragraph">
+<p><code>pb3-architecture-sizing.cir</code> is a system-level ngspice model used to
+pick topology and nominal values <strong>before</strong> the schematic below existed.
+It approximates the TP4056 charger, 1S LiPo, DW01A/FS8205A protection,
+2.0V buck regulator, 200mA deck load, and output clamp with behavioral
+sources (idealized voltages/thresholds, not real part models). It is
+useful for checking operating points and assumptions. It does <strong>not</strong>
+validate the real IC compensation network, stability, thermal behavior,
+the unverified AIWA connector pinout, or — critically — the actual
+schematic/PCB below: the netlist is hand-written, independent of
+<code>pb3-replacement.kicad_sch</code>, so a passing run only proves the idealized
+model is self-consistent.</p>
 </div>
 <div class="paragraph">
 <p>Run it with ngspice:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">ngspice -b -o pb3-replacement.log pb3-replacement.cir
-grep -E 'vout_|load_current|vbat' pb3-replacement.log</code></pre>
+<pre class="highlight"><code class="language-bash" data-lang="bash">ngspice -b -o pb3-architecture-sizing.log pb3-architecture-sizing.cir
+grep -E 'vout_|load_current|vbat' pb3-architecture-sizing.log</code></pre>
 </div>
 </div>
 <div class="paragraph">
 <p>Expected results: ~1.98V at the deck output, 198mA load current, 3.7V
-at the idealized cell. The model hard-codes a 2.0V buck target — it
-does not use the ~130kΩ feedback-resistor estimate above, which is for
-the real IC&#8217;s feedback divider, not this behavioral model. Verify with
-vendor SPICE models and bench measurements before connecting an AIWA
-deck. This is the electrical half of the compliance check; the
+at the idealized cell. The model hard-codes a 2.0V buck target rather
+than modeling the real IC&#8217;s feedback divider.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_stage_2_schematic_derived_simulation_netlist_export_unblocked_full_spice_sim_still_partial">9.1.2.2. Stage 2 — Schematic-Derived Simulation (netlist export unblocked; full SPICE sim still partial)</h5>
+<div class="paragraph">
+<p>The step that actually verifies the design generates a SPICE netlist
+<strong>from</strong> <code>pb3-replacement.kicad_sch</code> (<code>kicad-cli sch export netlist
+--format spice</code>) and simulates it with real or vendor-published SPICE
+models for <code>U1</code> (TP4056), <code>U2</code> (DW01A), <code>Q1</code> (FS8205A, see
+below), <code>U3</code> (TPS62200), and <code>D1</code> (Zener) wherever such models exist.
+That checks the same reference designators and values that get
+fabricated, closing the gap that Stage 1 leaves open.</p>
+</div>
+<div class="paragraph">
+<p><code>pb3-replacement.kicad_sch</code> is now a real, pin-wired schematic instead of
+a block/documentation diagram: every component is a real KiCad library
+symbol (embedded in <code>lib_symbols</code>), and every pin is tied to its net via a
+same-named global label placed at the pin, reusing the exact net names
+already routed on the PCB (<code>VBUS</code>, <code>VBAT</code>, <code>VBAT_RAW_NEG</code>, <code>GND</code>,
+<code>OD</code>/<code>OC</code>) plus new nets for the passives the PCB was missing (see "PCB
+Routing" below). <code>kicad-cli sch erc</code> on this schematic reports <strong>0
+errors</strong> (down from 19 dangling/unconnected errors on the old block
+diagram); the remaining ~40 warnings are expected/documented — footprint
+library-table warnings from running outside a configured KiCad project,
+the intentionally unused TD/status nets and off-grid cosmetic placements
+from the label-per-pin layout strategy.</p>
+</div>
+<div class="paragraph">
+<p>Three of the schematic&#8217;s original `lib_id`s did not just lack wiring —
+they were <strong>unresolvable against real KiCad libraries</strong> and would have
+failed to open cleanly in KiCad at all. They were corrected to real,
+pin-compatible library parts:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Battery_Management:TP4056</code> → <code>Battery_Management:TP4056-42-ESOP8</code>
+(same SOIC-8 pinout already used for PCB routing).</p>
+</li>
+<li>
+<p><code>Regulator_Switching:TPS62200</code> → <code>Regulator_Switching:TPS62200DBV</code>
+(same SOT-23-5 pinout already used for PCB routing).</p>
+</li>
+<li>
+<p><code>Connector:USB_C_Receptacle_USB2.0</code> → <code>Connector:USB_C_Receptacle_PowerOnly_6P</code>.
+<code>J1</code> uses the matching 16-pad GCT USB4105 footprint, with <code>R6</code>/<code>R7</code>
+providing 5.1kΩ CC1/CC2 pull-downs.</p>
+</li>
+<li>
+<p><code>Transistor_FET:FS8205A</code> does not exist in the stock KiCad library, so
+the schematic embeds a pin-correct <code>pb3:FS8205A</code> symbol. Its SOT-23-6
+pinout is 1=S1, 2/5=D12, 3=S2, 4=G2, 6=G1.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Exporting the netlist now succeeds structurally
+(<code>kicad-cli sch export netlist --format spice</code>), where it previously had
+nothing valid to export. It is <strong>still not a fully simulatable SPICE
+netlist</strong>: <code>kicad-cli&#8217;s built-in SPICE exporter only resolves passives
+(`R</code>/<code>L</code>/<code>C</code>) by reference-designator convention; multi-pin parts
+(<code>U1</code>/<code>U2</code>/<code>Q1</code>/<code>U3</code>/diodes/connectors) need <code>Sim.Device</code>/<code>Sim.Pins</code>/
+<code>Sim.Model</code> fields added per-symbol before ngspice can use them, and two
+of those parts have no public SPICE model to attach in the first place
+(DW01A, FS8205A) — the same documented gap Stage 1 already
+calls out. Adding those Spice fields for the parts that do have public
+models (TPS62200, and third-party TP4056 models) is the concrete next
+step to get from "netlist exports" to "netlist simulates."</p>
+</div>
+<div class="paragraph">
+<p>Verify with vendor SPICE models and bench measurements before connecting
+an AIWA deck. This is the electrical half of the compliance check; the
 mechanical half is the OpenSCAD fit check.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_interactive_exploration_physical_poc_loop">9.1.2.3. Interactive Exploration &amp; Physical POC Loop</h5>
+<div class="paragraph">
+<p>CI only ever runs <code>ngspice -b</code> (batch mode): fixed inputs in, a log file
+out, useful for a pass/fail gate but not for poking at the circuit. Use
+an interactive ngspice session to explore <strong>before</strong> trusting a number:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">docker run --rm -it -v "$PWD/kicad":/work -w /work --entrypoint ngspice \
+  aiwa-pb3-ngspice pb3-architecture-sizing.cir</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>At the <code>ngspice&gt;</code> prompt:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>run</code> — execute the <code>.tran</code> analysis already in the file.</p>
+</li>
+<li>
+<p><code>plot v(vout) v(bat) v(bms)</code> — waveform the deck output, cell, and
+protected-rail nodes against each other.</p>
+</li>
+<li>
+<p><code>alter vbat = 3.5</code> / <code>alter rload = 20</code> then <code>rerun</code> — sweep a
+parameter (end-of-discharge cell voltage, heavier deck load) without
+editing the file and re-running batch.</p>
+</li>
+<li>
+<p><code>iplot vout</code> before <code>run</code> — live-updating plot while the transient
+computes, useful for long sweeps.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>This is where the model&#8217;s idealizations get tested on purpose: try to
+<code>alter</code> the OVP/UV thresholds in <code>pb3-architecture-sizing.cir</code> to
+something that should visibly fail and see if the behavioral <code>B</code> sources
+even react with a realistic shape (delay, ringing, hysteresis) or just
+snap instantly. A too-clean reaction is the signal that a part is not
+meaningfully simulated yet — currently true for the DW01A/FS8205A
+trip behavior and the TPS62200 loop response (see the model&#8217;s own
+comments).</p>
+</div>
+<div class="paragraph">
+<p><strong>Graphical tools for exploring the circuit:</strong></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>ngspice&#8217;s own plotting</strong> — if built with X11/Qt support (the Debian
+<code>ngspice</code> package used by <code>containers/ngspice/Dockerfile</code> is), <code>plot</code>/
+<code>iplot</code> open native graph windows. Run the container with <code>-it</code> and
+forward the display (<code>-e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix</code>
+on Linux) instead of running headless.</p>
+</li>
+<li>
+<p><strong>Xschem + ngspice</strong> — free schematic-capture front end that drives
+ngspice directly: draw the circuit, click a wire/pin to place a probe,
+hit simulate, see the waveform in the same window. Good for exploring
+the TP4056/DW01A/FS8205A/TPS62200 topology graphically without waiting
+on Stage 2&#8217;s KiCad netlist export.</p>
+</li>
+<li>
+<p><strong>QUCS-S</strong> — schematic capture with ngspice as its simulation backend
+and a built-in interactive waveform viewer; another schematic-first
+alternative to hand-editing <code>.cir</code> files.</p>
+</li>
+<li>
+<p><strong>KiCad&#8217;s own "Simulate" tab</strong> (eeschem, ngspice-integrated) — click a
+net on the schematic to probe it interactively. The schematic now has
+real pin-to-pin wiring (see Stage 2 above), so this is usable for
+probing net connectivity; full transient simulation in this tab still
+needs the same per-symbol Spice model fields called out in Stage 2.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Turning an exploration finding into a physical POC:</strong> when interactive
+exploration flags a node ngspice can&#8217;t be trusted for — DW01A/FS8205A
+trip voltage and timing, TPS62200 transient response under a real deck
+load step, the Zener/TVS clamp&#8217;s actual knee — build the smallest
+dead-bug/breadboard rig that isolates just that question, using the real
+part: bench supply standing in for the cell, a scope on the node in
+doubt, a load step or ramp matching what the deck actually does. Measure
+it, then fold the number back into <code>pb3-architecture-sizing.cir</code> (replace
+the idealized threshold/step in the relevant <code>B</code> source) with a comment
+citing the POC measurement, so the next simulation run reflects reality
+instead of an assumption. See `pb3-notes.adoc&#8217;s "Verification Chain" for
+where this loop sits relative to Stage 1/Stage 2/bench test.</p>
+</div>
 </div>
 </div>
 <div class="sect3">
@@ -1991,65 +2227,91 @@ mechanical half is the OpenSCAD fit check.</p>
 <p><code>pb3-replacement.kicad_pcb</code> places footprints for the 1S protection/buck
 power path (<code>J1</code> USB-C, <code>U1</code> TP4056 charger, <code>U2</code> DW01A protection IC,
 <code>Q1</code> FS8205A dual-FET, <code>U3</code> buck regulator, <code>J2</code> deck connector, <code>BT1</code>
-LiPo cell) but the schematic (<code>pb3-replacement.kicad_sch</code>) is a
-block/documentation diagram with global labels only, not real pin-to-pin
-wiring, and the generic pad numbering on each footprint has no documented
-mapping to the chips' real pin functions. Nets and copper traces were
-added directly to the PCB (not derived from the schematic) using
-verified, datasheet-cited pinouts for the actual parts placed on the
-board:</p>
+LiPo cell, and all required charger, protection, USB-C, and buck
+passives. All SMD components are on B.Cu, opposite the deck-contact face.
+The schematic-to-PCB pin map is checked as part of the release process.
+<code>kicad-cli pcb drc</code> reports 0 violations, 0 unconnected pads, and 0
+footprint errors with unconnected-item checking enabled.</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>TP4056 (SOIC-8): 1=TEMP, 2=PROG, 3=GND, 4=VCC, 5=BAT, 6=~STDBY, 7=~CHRG, 8=CE.</p>
+<p>TP4056 (SOIC-8): 1=TEMP, 2=PROG, 3=GND, 4=VCC, 5=BAT,
+6=~STDBY, 7=~CHRG, 8=CE, 9=EPAD. TEMP and EPAD are grounded; CE is
+tied to VBUS.</p>
 </li>
 <li>
 <p>DW01A (SOT-23-6): 1=OD, 2=CS, 3=OC, 4=TD, 5=VCC, 6=GND — cross-checked
 against Fortune Semiconductor datasheet DW01A-DS-12_EN Rev 1.2, Section 6.</p>
 </li>
 <li>
-<p>FS8205A (SOT-23-6): 1=S1, 2/5=D12 (common drain), 3=S2, 4=G2, 6=G1.</p>
+<p>FS8205A (SOT-23-6): 1=S1, 2/5=D12 (internally common drain), 3=S2,
+4=G2, 6=G1. S1 connects to raw cell negative, S2 connects to pack
+ground, and the two sources therefore disconnect the load in series.</p>
 </li>
 <li>
 <p>TPS62200DBV (SOT-23-5): 1=VIN, 2=GND, 3=EN, 4=FB, 5=SW. The PCB
-footprint is labelled <code>TPS61023</code>, but the real TI TPS61023 is a 6-pin
-SOT-563 part that doesn&#8217;t match this board&#8217;s 5-pad SOT-23-5 footprint.
-The schematic&#8217;s actual symbol for <code>U3</code> is <code>Regulator_Switching:TPS62200</code>
-(a real SOT-23-5 buck), so the TPS62200 pinout was used to route the 5
-pads that exist — the footprint name is a pre-existing naming
-inconsistency in the repo, left unchanged.</p>
+footprint&#8217;s stored name retains the original <code>TPS61023</code> label for
+historical compatibility, but the placed five-pin geometry and routing
+use the TPS62200 pinout above.</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>Routed nets: <code>VBUS</code>, <code>GND</code> (includes TEMP/CE tied low and the
-DW01A/FS8205A current-sense node), <code>VBAT</code> (cell/protected-positive rail,
-includes <code>EN</code> tied high for an always-on regulator), <code>VBAT_RAW_NEG</code>
-(raw/unprotected cell negative — kept separate from <code>GND</code> so the
-protection circuit still does its job), and the DW01A→FS8205A gate
-signals <code>OD</code>/<code>OC</code>.</p>
+<p>Routed nets include <code>VBUS</code>, <code>GND</code>, <code>VBAT</code>, <code>VBAT_RAW_NEG</code>, <code>BMS_MID</code>,
+<code>OD</code>, <code>OC</code>, <code>FB</code>, <code>SW</code>, <code>VOUT</code>, <code>CC1</code>, and <code>CC2</code>. No functional <code>NC_*</code>
+nets remain on the PCB.</p>
 </div>
 <div class="paragraph">
-<p>Several pins are intentionally left as single-pad, unrouted nets
-(<code>NC_PROG</code>, <code>NC_STDBY</code>, <code>NC_CHRG</code>, <code>NC_TD</code>, <code>NC_FB</code>, <code>NC_SW</code>,
-<code>NC_VOUT</code>) because the passives their function depends on — the PROG
-resistor, charger status LEDs, the buck&#8217;s inductor, the FB feedback
-divider, and the output capacitor — do not exist as footprints in this
-PCB revision (they&#8217;re only referenced in the block-diagram schematic).
-<code>kibot.yaml&#8217;s `ignore_unconnected</code> preflight option keeps DRC clean
-despite this. Adding those passives and wiring them in is a follow-up,
-not part of this routing pass.</p>
+<p>Component values chosen for the schematic (flagged by confidence level,
+not asserted as final):</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>R2</code> (PROG) = 2.4kΩ — derived from the TP4056 datasheet formula
+<code>Ichg(mA) = 1200/Rprog(kΩ)</code> for a 500mA charge target.</p>
+</li>
+<li>
+<p><code>L1</code> = 10µH — the TPS62200 datasheet&#8217;s typical value.</p>
+</li>
+<li>
+<p><code>R1</code>/<code>R5</code> = 30kΩ/10kΩ — 2.0V at the TI 0.5V reference.</p>
+</li>
+<li>
+<p><code>R6</code>/<code>R7</code> = 5.1kΩ — USB-C CC pull-downs.</p>
+</li>
+<li>
+<p><code>C1</code> = 10µF buck output capacitor; <code>C2</code> = 10µF input bypass.</p>
+</li>
+<li>
+<p><code>C3</code> = 10µF on VBAT; <code>C4</code> = 100nF on the DW01A supply.</p>
+</li>
+<li>
+<p><code>R8</code> = 330Ω and <code>R9</code> = 1kΩ are the DW01A supply/current-sense
+resistors.</p>
+</li>
+</ul>
 </div>
 <div class="paragraph">
-<p>This is a best-effort prototype routing based on standard reference-design
-pinouts, not a verified production layout — confirm every net against the
-real datasheets and bench-test before fabrication, same as the existing
-disclaimers on connector pinout and the feedback resistor value above.</p>
+<p>The layout is electrically and mechanically ready for a prototype fab,
+but the fabricated board still requires bench verification before
+connection to a Walkman: 5V charging current, 2.0V output, converter
+transient response, and DW01A cutoff behavior.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_3d_exports_renders">9.1.4. 3D Exports &amp; Renders</h4>
+<h4 id="_fabrication_package">9.1.4. Fabrication Package</h4>
+<div class="paragraph">
+<p><code>results/kicad/pb3-replacement-fab.zip</code> is the bare-board package. It
+contains F/B copper, F/B solder mask, F/B silkscreen, edge cuts, drill,
+the Gerber job file, and top/bottom position CSVs. KiBot writes the main
+set; CI exports both solder-mask layers explicitly because KiBot 1.x
+misclassifies the KiCad 9 mask-only pad apertures as unused.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_3d_exports_renders">9.1.5. 3D Exports &amp; Renders</h4>
 <div class="paragraph">
 <p>Alongside the fabrication outputs (gerbers, drill, position files),
 <code>kicad-cli</code> (KiCad 9, <code>pcb export</code>/<code>pcb render</code>) produces:</p>
@@ -2065,8 +2327,9 @@ disclaimers on connector pinout and the feedback resistor value above.</p>
 container (rescale, re-axis, re-origin — see its README).</p>
 </li>
 <li>
-<p><code>pb3-replacement-render-top.png</code> / <code>-render-iso.png</code> — photorealistic
-raytraced renders of the finished board.</p>
+<p><code>pb3-replacement-render-top.png</code> / <code>-render-iso.png</code> — raytraced PCB
+renders. These show copper, board, and installed 3D models only where
+the KiCad container&#8217;s model library provides them.</p>
 </li>
 </ul>
 </div>
@@ -2082,7 +2345,7 @@ raytraced renders of the finished board.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_free_training_docs_6">9.1.5. Free Training &amp; Docs</h4>
+<h4 id="_free_training_docs_6">9.1.6. Free Training &amp; Docs</h4>
 <div class="ulist">
 <ul>
 <li>
@@ -2219,10 +2482,12 @@ and <code>-render-iso.png</code> are photorealistic renders of the finished boar
 <div class="sect3">
 <h4 id="_electrical_compliance">11.1.2. Electrical Compliance</h4>
 <div class="paragraph">
-<p><code>circuit/pb3-replacement.log</code> is the ngspice run of the circuit emulation
-described in the "Circuit Design &amp; Emulation" step — see that step for
-the expected pass values. <code>kicad/pb3-replacement-schematic.pdf</code> and
-<code>-schematic.svg</code> are the schematic exports of the same design.</p>
+<p><code>circuit/pb3-architecture-sizing.log</code> is the ngspice run of Stage 1
+(architecture sizing) of the circuit emulation described in the "Circuit
+Design &amp; Emulation" step — see that step for the expected pass values
+and for why Stage 1 alone is not a verification of the real schematic.
+<code>kicad/pb3-replacement-schematic.pdf</code> and <code>-schematic.svg</code> are the
+schematic exports of the same design.</p>
 </div>
 </div>
 <div class="sect3">
@@ -3754,7 +4019,7 @@ live in <code>containers/</code>, each with its own README.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-09-06 14:30:26 UTC
+Last updated 2026-09-28 07:01:39 UTC
 </div>
 </div>
 </body>

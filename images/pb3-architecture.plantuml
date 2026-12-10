@@ -9,7 +9,7 @@ skinparam componentStyle rectangle
 rectangle "USB-C\n5V" as USB
 rectangle "Charger IC\n(SOT-23-6)" as CHG
 rectangle "LiPo\n500mAh\n3.7V" as CELL
-rectangle "Buck IC\n(SOT-23-6)\n2.2µH" as BUCK
+rectangle "TPS62200\n(SOT-23-5)\n10µH" as BUCK
 rectangle "Deck\n2V Output" as OUT
 
 USB --> CHG : 5V

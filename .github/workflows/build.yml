@@ -55,6 +55,24 @@ jobs:
             docker run --rm -v "$PWD":/w -w "/w/$dir" "$IMG_KICAD" \
               kibot -c kibot.yaml -d /w/results/kicad -s all
           done
+          # KiBot 1.x reports KiCad 9 mask layers as unused and skips them.
+          docker run --rm -v "$PWD":/w "$IMG_KICAD" \
+            kicad-cli pcb export gerber -l F.Mask \
+            -o /w/results/kicad/fabrication/pb3-replacement-F_Mask.gbr \
+            /w/kicad/pb3-replacement.kicad_pcb
+          docker run --rm -v "$PWD":/w "$IMG_KICAD" \
+            kicad-cli pcb export gerber -l B.Mask \
+            -o /w/results/kicad/fabrication/pb3-replacement-B_Mask.gbr \
+            /w/kicad/pb3-replacement.kicad_pcb
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZIP_DEFLATED, ZipFile
+          path = Path("results/kicad/fabrication")
+          with ZipFile("results/kicad/pb3-replacement-fab.zip", "w", ZIP_DEFLATED) as archive:
+              for file in sorted(path.iterdir()):
+                  if file.is_file():
+                      archive.write(file, file.name)
+          PY
           [[ "$DEBUG" == "true" ]] && echo "=== Generated KiCad outputs ==="
           [[ "$DEBUG" == "true" ]] && find . -name "kibot_errors.filter" -o -name "*.pdf" -o -name "*.svg" | grep -v docs/
       - name: Render KiCad 3D (STEP, GLB, photorealistic renders)
@@ -112,7 +130,7 @@ jobs:
           done
           [[ "$DEBUG" == "true" ]] && echo "=== Generated PlantUML files ==="
           [[ "$DEBUG" == "true" ]] && find . \( -name "*.svg" -o -name "*.png" \) ! -path "./docs/*"
-      - name: Run circuit simulation (Stage 1: architecture sizing)
+      - name: "Run circuit simulation (Stage 1: architecture sizing)"
         run: |
           mkdir -p results/circuit
           docker build -t aiwa-pb3-ngspice containers/ngspice

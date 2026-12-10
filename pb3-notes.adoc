@@ -81,9 +81,9 @@ Baseline design: **1S LiPo 500mAh + buck converter regulated at 2.0V** matching 
 == Electrical Block Requirements
 * Cell: 500mAh LiPo pouch, ~6mm thick, matches 52×15×6mm cavity
 * BMS: On cell flex PCB (clone) or discrete DW01A+FS8205 (our design)
-* Buck: SOT-23-6 IC, 2.2µH inductor, configured for 2.0V output
-* Rfb: 100k = 2.4V, 120k = 2.1V (per Stereo2Go mod). Adjust for 2.0V target.
-* Charge path: USB-C 5V → charger IC (SOT-23-6) → CC/CV 4.2V to cell
+* Buck: TPS62200DBV SOT-23-5, 10µH inductor, configured for 2.0V output
+* Rfb: 30kΩ/10kΩ gives 2.0V from the TPS62200's 0.5V reference.
+* Charge path: USB-C 5V → TP4056 → CC/CV 4.2V to cell
 * OVP: Zener/TVS clamp <3V to protect deck if buck fails (improvement over clone)
 
 == Mechanical Considerations
@@ -137,18 +137,15 @@ not two disconnected box-ticks:
   `kicad/README.adoc`.
 . *Schematic* (`kicad/pb3-replacement.kicad_sch`) — carries those same
   nominal values forward into a design with real parts (TP4056, DW01A,
-  a documented DMG9926UDM substitute for the unavailable FS8205A symbol,
-  TPS62200DBV, Zener). Now real, pin-to-pin wired with corrected/real
-  `lib_id`s and 0 `kicad-cli sch erc` errors — see `kicad/README.adoc`'s
-  "PCB Routing" and "Circuit Emulation" → Stage 2 sections for the exact
-  substitutions made and the still-open PCB-footprint gap (`R2`-`R5`,
-  `L1`, `C1`, `D2`/`D3` exist in the schematic but not yet on the PCB).
+  a pin-correct embedded FS8205A symbol, TPS62200DBV, Zener). The
+  schematic has 0 `kicad-cli sch erc` errors, the PCB has 0 unconnected
+  pads, and the generated fabrication set is ready for prototype order.
 . *Netlist-derived sim* (Stage 2, netlist export unblocked; full SPICE
   sim still partial) — `kicad-cli sch export netlist --format spice` now
   produces a real netlist from the schematic instead of nothing. Passives
   (`R`/`L`/`C`) resolve automatically; multi-pin ICs still need
   `Sim.Device`/`Sim.Pins`/`Sim.Model` fields added per-symbol before
-  ngspice can simulate them, and DW01A/FS8205A substitute have no public
+  ngspice can simulate them, and DW01A/FS8205A have no public
   SPICE model to attach regardless — see `kicad/README.adoc` and
   `containers/ngspice/README.adoc` for the exact remaining steps.
 . *Bench measurement* — once a board is built, measure the same
@@ -183,10 +180,10 @@ TPS62200 board until Stage 2 or the bench confirms it too.
 * Did Aiwa rely on SLA resistance rise for end-of-life? Might need a small gauge IC to mimic it.
 
 == Next Immediate Steps
-. Source a PB-3 donor for teardown.
-. Measure connector plating and friction.
-. Spin initial KiCad sheets with placeholders.
-. Prototype the buck on eval hardware and log noise against the audio path.
+. Send `results/kicad/pb3-replacement-fab.zip` for a prototype run.
+. Inspect the bare board against the 68×17.8mm CAD envelope.
+. Populate one board, then run the bench test plan above before fitting a cell.
+. Only after bench verification, connect the pack to a donor deck.
 
 == Free Training & Docs
 

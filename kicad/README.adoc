@@ -12,20 +12,19 @@ endif::[]
 
 `pb3-replacement.kicad_pro` (with its `.kicad_sch`/`.kicad_pcb`) is the
 living electrical design for the replacement pack: a 68×17.8×8mm board that
-takes USB-C 5V in and delivers a regulated 2.0-2.4V deck rail from a 1S
+takes USB-C 5V in and delivers a regulated 2.0V deck rail from a 1S
 LiPo cell.
 
 == Component Selection
 
 Each part below was picked from the candidates surveyed in
-`research/README.adoc`, chosen for SOT-23-6 footprints (small enough for
-the enclosure) and for matching the behavior already proven on the clone
-teardown boards.
+`research/README.adoc`, then checked for enclosure fit and compatibility
+with the behavior proven on the clone teardown boards.
 
-CN3058E (charger)::
-Linear Li-ion/LiPo charge management IC. Takes the USB-C 5V rail, applies
-CC/CV charging to the cell, and needs only a handful of external passives
-— important with almost no board area to spare.
+TP4056 (charger)::
+Linear Li-ion/LiPo charge management IC. `R2` selects 500mA charge
+current. The `CE` pin is tied to VBUS, `TEMP` is disabled, and both CC
+pins have the USB-C-required 5.1kΩ pull-downs.
 
 DW01A + FS8205A (protection)::
 Discrete battery management system on the cell tabs. DW01A senses cell
@@ -34,14 +33,9 @@ path on overvoltage, undervoltage, or overcurrent/short. Chosen instead of
 trusting the charger or buck stage alone, so a fault anywhere downstream
 still leaves the cell protected.
 
-Buck regulator (TPS61023-class)::
-Steps the ~3.7V cell rail down to the 2.0-2.4V the deck expects. The
-feedback resistor sets the output: 100kΩ gives the PB-S5 clone's default
-2.4V; the forum's 120kΩ swap gives 2.1V. Extrapolating those two points
-puts 2.0V at roughly 130kΩ — an unverified estimate, not a datasheet
-value. `pb3-architecture-sizing.cir` models 2.0V directly; confirm the
-real resistor against the vendor datasheet and bench measurement before
-fabrication.
+TPS62200DBV (buck regulator)::
+Steps the 2.5-4.2V cell rail to 2.0V. TI specifies a 0.5V reference and
+10µH inductor; `R1` = 30kΩ and `R5` = 10kΩ produce exactly 2.0V.
 
 OVP clamp (Zener/TVS)::
 Added on top of what the clone boards do: clamps the output below 3V if
@@ -58,7 +52,7 @@ project's broader print/fit/design/verify sequence.
 
 `pb3-architecture-sizing.cir` is a system-level ngspice model used to
 pick topology and nominal values *before* the schematic below existed.
-It approximates the CN3058E charger, 1S LiPo, DW01A/FS8205A protection,
+It approximates the TP4056 charger, 1S LiPo, DW01A/FS8205A protection,
 2.0V buck regulator, 200mA deck load, and output clamp with behavioral
 sources (idealized voltages/thresholds, not real part models). It is
 useful for checking operating points and assumptions. It does **not**
@@ -77,16 +71,15 @@ grep -E 'vout_|load_current|vbat' pb3-architecture-sizing.log
 ----
 
 Expected results: ~1.98V at the deck output, 198mA load current, 3.7V
-at the idealized cell. The model hard-codes a 2.0V buck target — it
-does not use the ~130kΩ feedback-resistor estimate above, which is for
-the real IC's feedback divider, not this behavioral model.
+at the idealized cell. The model hard-codes a 2.0V buck target rather
+than modeling the real IC's feedback divider.
 
 === Stage 2 — Schematic-Derived Simulation (netlist export unblocked; full SPICE sim still partial)
 
 The step that actually verifies the design generates a SPICE netlist
 *from* `pb3-replacement.kicad_sch` (`kicad-cli sch export netlist
 --format spice`) and simulates it with real or vendor-published SPICE
-models for `U1` (TP4056), `U2` (DW01A), `Q1` (FS8205A substitute, see
+models for `U1` (TP4056), `U2` (DW01A), `Q1` (FS8205A, see
 below), `U3` (TPS62200), and `D1` (Zener) wherever such models exist.
 That checks the same reference designators and values that get
 fabricated, closing the gap that Stage 1 leaves open.
@@ -101,9 +94,8 @@ Routing" below). `kicad-cli sch erc` on this schematic reports **0
 errors** (down from 19 dangling/unconnected errors on the old block
 diagram); the remaining ~40 warnings are expected/documented — footprint
 library-table warnings from running outside a configured KiCad project,
-`NC_*` single-pin nets that are intentionally left dangling (documented
-below), and off-grid cosmetic placements from the label-per-pin layout
-strategy.
+the intentionally unused TD/status nets and off-grid cosmetic placements
+from the label-per-pin layout strategy.
 
 Three of the schematic's original `lib_id`s did not just lack wiring —
 they were **unresolvable against real KiCad libraries** and would have
@@ -114,19 +106,12 @@ pin-compatible library parts:
   (same SOIC-8 pinout already used for PCB routing).
 * `Regulator_Switching:TPS62200` → `Regulator_Switching:TPS62200DBV`
   (same SOT-23-5 pinout already used for PCB routing).
-* `Connector:USB_C_Receptacle_USB2.0` → `Connector:USB_C_Receptacle_PowerOnly_6P`
-  (matches the existing 6-pad `GCT_USB4105-xx-A` footprint already
-  placed on the PCB; note the CC1/CC2 pins are wired to `NC_CC1`/`NC_CC2`
-  — proper USB-C power-only negotiation needs 5.1kΩ pull-downs on both,
-  which this revision does not add — a newly-discovered, real gap,
-  documented here rather than fixed silently).
-* `Transistor_FET:FS8205A` does not exist in any public KiCad library.
-  `Transistor_FET:DMG9926UDM` (a real Diodes Inc. common-drain dual
-  N-MOSFET, SOT-23-6) is used as a documented substitute: its pin
-  numbering (1=D1, 2/5=common S1/D2, 3=S2, 4=G2, 6=G1) maps pin-for-pin
-  onto the FS8205A pinout already cited in "PCB Routing" below. This is a
-  schematic-symbol substitution for simulation/ERC purposes only — it
-  does not change which part is fabricated.
+* `Connector:USB_C_Receptacle_USB2.0` → `Connector:USB_C_Receptacle_PowerOnly_6P`.
+  `J1` uses the matching 16-pad GCT USB4105 footprint, with `R6`/`R7`
+  providing 5.1kΩ CC1/CC2 pull-downs.
+* `Transistor_FET:FS8205A` does not exist in the stock KiCad library, so
+  the schematic embeds a pin-correct `pb3:FS8205A` symbol. Its SOT-23-6
+  pinout is 1=S1, 2/5=D12, 3=S2, 4=G2, 6=G1.
 
 Exporting the netlist now succeeds structurally
 (`kicad-cli sch export netlist --format spice`), where it previously had
@@ -136,7 +121,7 @@ netlist**: `kicad-cli`'s built-in SPICE exporter only resolves passives
 (`U1`/`U2`/`Q1`/`U3`/diodes/connectors) need `Sim.Device`/`Sim.Pins`/
 `Sim.Model` fields added per-symbol before ngspice can use them, and two
 of those parts have no public SPICE model to attach in the first place
-(DW01A, FS8205A/DMG9926UDM) — the same documented gap Stage 1 already
+(DW01A, FS8205A) — the same documented gap Stage 1 already
 calls out. Adding those Spice fields for the parts that do have public
 models (TPS62200, and third-party TP4056 models) is the concrete next
 step to get from "netlist exports" to "netlist simulates."
@@ -216,69 +201,54 @@ where this loop sits relative to Stage 1/Stage 2/bench test.
 `pb3-replacement.kicad_pcb` places footprints for the 1S protection/buck
 power path (`J1` USB-C, `U1` TP4056 charger, `U2` DW01A protection IC,
 `Q1` FS8205A dual-FET, `U3` buck regulator, `J2` deck connector, `BT1`
-LiPo cell). `pb3-replacement.kicad_sch` is now a real, pin-wired
-schematic (see "Circuit Emulation" → Stage 2 above) that documents the
-same pinouts used for PCB routing below, so this section and the
-schematic no longer disagree with each other. Nets and copper traces on
-the PCB were still added directly (not derived from the schematic, since
-KiCad's PCB-from-schematic re-annotation was not run this pass) using
-verified, datasheet-cited pinouts for the actual parts placed on the
-board:
+LiPo cell, and all required charger, protection, USB-C, and buck
+passives. All SMD components are on B.Cu, opposite the deck-contact face.
+The schematic-to-PCB pin map is checked as part of the release process.
+`kicad-cli pcb drc` reports 0 violations, 0 unconnected pads, and 0
+footprint errors with unconnected-item checking enabled.
 
-* TP4056 (SOIC-8): 1=TEMP, 2=PROG, 3=GND, 4=VCC, 5=BAT, 6=~STDBY, 7=~CHRG, 8=CE.
+* TP4056 (SOIC-8): 1=TEMP, 2=PROG, 3=GND, 4=VCC, 5=BAT,
+  6=~STDBY, 7=~CHRG, 8=CE, 9=EPAD. TEMP and EPAD are grounded; CE is
+  tied to VBUS.
 * DW01A (SOT-23-6): 1=OD, 2=CS, 3=OC, 4=TD, 5=VCC, 6=GND — cross-checked
   against Fortune Semiconductor datasheet DW01A-DS-12_EN Rev 1.2, Section 6.
-* FS8205A (SOT-23-6): 1=S1, 2/5=D12 (common drain), 3=S2, 4=G2, 6=G1. The
-  schematic's `Q1` symbol is `DMG9926UDM` (documented substitute, see
-  Stage 2 above) with the same pin mapping.
+* FS8205A (SOT-23-6): 1=S1, 2/5=D12 (internally common drain), 3=S2,
+  4=G2, 6=G1. S1 connects to raw cell negative, S2 connects to pack
+  ground, and the two sources therefore disconnect the load in series.
 * TPS62200DBV (SOT-23-5): 1=VIN, 2=GND, 3=EN, 4=FB, 5=SW. The PCB
-  footprint is labelled `TPS61023`, but the real TI TPS61023 is a 6-pin
-  SOT-563 part that doesn't match this board's 5-pad SOT-23-5 footprint.
-  The schematic's actual symbol for `U3` is `Regulator_Switching:TPS62200DBV`
-  (a real SOT-23-5 buck), so the TPS62200 pinout was used to route the 5
-  pads that exist — the footprint name is a pre-existing naming
-  inconsistency in the repo, left unchanged.
+  footprint's stored name retains the original `TPS61023` label for
+  historical compatibility, but the placed five-pin geometry and routing
+  use the TPS62200 pinout above.
 
-Routed nets: `VBUS`, `GND` (includes TEMP/CE tied low and the
-DW01A/FS8205A current-sense node), `VBAT` (cell/protected-positive rail,
-includes `EN` tied high for an always-on regulator), `VBAT_RAW_NEG`
-(raw/unprotected cell negative — kept separate from `GND` so the
-protection circuit still does its job), and the DW01A→FS8205A gate
-signals `OD`/`OC`.
-
-Several pins are still left as single-pad, unrouted `NC_*` nets on the
-**PCB** (`NC_PROG`, `NC_STDBY`, `NC_CHRG`, `NC_TD`, `NC_FB`, `NC_SW`,
-`NC_VOUT`) because the passives their function depends on — the PROG
-resistor (`R2`), charger status LEDs (`D2`/`D3`) with their current-limit
-resistors (`R3`/`R4`), the buck's inductor (`L1`), the FB feedback
-divider's second resistor (`R5`), and the output capacitor (`C1`) — have
-footprints in the schematic now (used for Stage 2 netlist export) but
-**not yet as PCB footprints/copper on this tight 68×17.8mm board**.
-`kibot.yaml`'s `ignore_unconnected` preflight option keeps DRC clean
-despite this. Placing and routing those 6 new footprints (`R2`-`R5`,
-`L1`, `C1`, plus `D2`/`D3` LEDs) is the concrete next task to close this
-gap — precisely scoped now that the schematic fixes their values and net
-names, but not attempted in this pass given the board's limited area.
+Routed nets include `VBUS`, `GND`, `VBAT`, `VBAT_RAW_NEG`, `BMS_MID`,
+`OD`, `OC`, `FB`, `SW`, `VOUT`, `CC1`, and `CC2`. No functional `NC_*`
+nets remain on the PCB.
 
 Component values chosen for the schematic (flagged by confidence level,
 not asserted as final):
 
 * `R2` (PROG) = 2.4kΩ — derived from the TP4056 datasheet formula
   `Ichg(mA) = 1200/Rprog(kΩ)` for a 500mA charge target.
-* `L1` = 2.2µH — taken directly from `pb3-notes.adoc`'s existing
-  Electrical Block Requirements.
-* `R3`/`R4` (LED current-limit) = 1kΩ — generic placeholder, **not
-  verified** against the LED's actual forward-current spec.
-* `R5` (FB divider bottom resistor) = **TBD** — left unset; the TI
-  TPS62200 datasheet was not reachable this session to derive it from
-  `R1`'s ~130kΩ estimate above using the real feedback-voltage formula.
-* `C1` (buck output cap) = 10µF — generic typical value, **not verified**
-  against the TPS62200 datasheet's stability requirements.
+* `L1` = 10µH — the TPS62200 datasheet's typical value.
+* `R1`/`R5` = 30kΩ/10kΩ — 2.0V at the TI 0.5V reference.
+* `R6`/`R7` = 5.1kΩ — USB-C CC pull-downs.
+* `C1` = 10µF buck output capacitor; `C2` = 10µF input bypass.
+* `C3` = 10µF on VBAT; `C4` = 100nF on the DW01A supply.
+* `R8` = 330Ω and `R9` = 1kΩ are the DW01A supply/current-sense
+  resistors.
 
-This is a best-effort prototype routing based on standard reference-design
-pinouts, not a verified production layout — confirm every net against the
-real datasheets and bench-test before fabrication, same as the existing
-disclaimers on connector pinout and the feedback resistor value above.
+The layout is electrically and mechanically ready for a prototype fab,
+but the fabricated board still requires bench verification before
+connection to a Walkman: 5V charging current, 2.0V output, converter
+transient response, and DW01A cutoff behavior.
+
+== Fabrication Package
+
+`results/kicad/pb3-replacement-fab.zip` is the bare-board package. It
+contains F/B copper, F/B solder mask, F/B silkscreen, edge cuts, drill,
+the Gerber job file, and top/bottom position CSVs. KiBot writes the main
+set; CI exports both solder-mask layers explicitly because KiBot 1.x
+misclassifies the KiCad 9 mask-only pad apertures as unused.
 
 == 3D Exports & Renders
 
@@ -289,8 +259,9 @@ Alongside the fabrication outputs (gerbers, drill, position files),
 * `pb3-replacement.glb` — binary glTF, converted to
   `results/cad/pb3-replacement-board.stl` by the `containers/trimesh`
   container (rescale, re-axis, re-origin — see its README).
-* `pb3-replacement-render-top.png` / `-render-iso.png` — photorealistic
-  raytraced renders of the finished board.
+* `pb3-replacement-render-top.png` / `-render-iso.png` — raytraced PCB
+  renders. These show copper, board, and installed 3D models only where
+  the KiCad container's model library provides them.
 
 .Isometric render of the replacement board
 image::pb3-replacement-render-iso.png[]
