@@ -232,6 +232,11 @@ footprint errors with unconnected-item checking enabled.
   tied to VBUS.
 * DW01A (SOT-23-6): 1=OD, 2=CS, 3=OC, 4=TD, 5=VCC, 6=GND — cross-checked
   against Fortune Semiconductor datasheet DW01A-DS-12_EN Rev 1.2, Section 6.
+* `J2` (deck contacts): two exposed 5×1mm F.Cu pads on 1.16mm pitch,
+  measured from `measurements/capture_20261210_133259.jpg`. The pads
+  use a 0.15mm local clearance and 0.6mm vias to the routed B.Cu nets.
+  Order ENIG or another wear-resistant finish; bare HASL copper is not a
+  suitable long-term spring-contact surface.
 * FS8205A (SOT-23-6): 1=S1, 2/5=D12 (internally common drain), 3=S2,
   4=G2, 6=G1. S1 connects to raw cell negative, S2 connects to pack
   ground, and the two sources therefore disconnect the load in series.

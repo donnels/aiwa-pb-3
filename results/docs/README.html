@@ -475,7 +475,8 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_battery_holder">7.1.1.2. Battery holder</a></li>
 </ul>
 </li>
-<li><a href="#_free_training_docs_2">7.1.2. Free Training &amp; Docs</a></li>
+<li><a href="#_deck_contact_strips">7.1.2. Deck Contact Strips</a></li>
+<li><a href="#_free_training_docs_2">7.1.3. Free Training &amp; Docs</a></li>
 </ul>
 </li>
 </ul>
@@ -698,7 +699,7 @@ still needs bench testing before connection to a Walkman.</p>
 <p><strong>Fabrication package:</strong> <a href="results/kicad/pb3-replacement-fab.zip">download ZIP</a></p>
 </li>
 <li>
-<p><strong>Physical completion:</strong> pending reusable AIWA blade insert and shell</p>
+<p><strong>Physical completion:</strong> 5×1mm contacts modeled; shell and contact wear pending</p>
 </li>
 <li>
 <p><strong>Electrical safety:</strong> pending charge, load, temperature, and protection bench tests</p>
@@ -1101,7 +1102,40 @@ references for reading the ICs cited above.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_free_training_docs_2">7.1.2. Free Training &amp; Docs</h4>
+<h4 id="_deck_contact_strips">7.1.2. Deck Contact Strips</h4>
+<div class="imageblock">
+<div class="content">
+<img src="results/docs/assets/capture_20261210_133259.jpg" alt="capture 20261210 133259">
+</div>
+<div class="title">Figure 17. Microscope view with 5mm scale</div>
+</div>
+<div class="paragraph">
+<p>The contact pair measures approximately:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>strip length: 5.0mm</p>
+</li>
+<li>
+<p>strip width: 1.0mm</p>
+</li>
+<li>
+<p>gap: 0.16mm</p>
+</li>
+<li>
+<p>center-to-center pitch: 1.16mm</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The 5.0mm length is the on-screen microscope scale. Width and gap are
+pixel-derived from that scale. <code>J2</code> on the PCB therefore uses two
+5×1mm exposed F.Cu pads on a 1.16mm pitch.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_free_training_docs_2">7.1.3. Free Training &amp; Docs</h4>
 <div class="ulist">
 <ul>
 <li>
@@ -1313,7 +1347,9 @@ measurements against a printed test fit.</p>
 <p>Scan or caliper a donor shell. Build a STEP model for interference checks.</p>
 </li>
 <li>
-<p>Reuse the original keyed blade if possible. If not, design a flex tail or custom edge connector footprint.</p>
+<p>First revision uses two exposed PCB contact strips: 5×1mm each,
+1.16mm pitch. Long-term wear and shell retention still require a
+physical test.</p>
 </li>
 <li>
 <p>Rough CAD now lives in <code>openscad/pb3-pack.scad</code> (OpenSCAD). Dimensions trace back to <code>measurements/IMG_9373.jpeg</code>–<code>IMG_9385.jpeg</code> plus the Stereo2Go thread captured in <code>research/</code>.</p>
@@ -1536,7 +1572,7 @@ useful when re-checking an open question against a component datasheet.</p>
 <div class="content">
 <img src="results/docs/assets/pb3-pack.png" alt="pb3 pack">
 </div>
-<div class="title">Figure 17. <code>pb3-pack</code></div>
+<div class="title">Figure 18. <code>pb3-pack</code></div>
 </div>
 <div class="paragraph">
 <p><a href="pb3-pack.stl">Download STL</a></p>
@@ -1554,7 +1590,7 @@ KiCad dimensions further downstream.</p>
 <div class="content">
 <img src="results/docs/assets/pb3-fit-check.png" alt="pb3 fit check">
 </div>
-<div class="title">Figure 18. <code>pb3-fit-check</code></div>
+<div class="title">Figure 19. <code>pb3-fit-check</code></div>
 </div>
 <div class="paragraph">
 <p><a href="pb3-fit-check.stl">Download STL</a></p>
@@ -1940,6 +1976,13 @@ tied to VBUS.</p>
 against Fortune Semiconductor datasheet DW01A-DS-12_EN Rev 1.2, Section 6.</p>
 </li>
 <li>
+<p><code>J2</code> (deck contacts): two exposed 5×1mm F.Cu pads on 1.16mm pitch,
+measured from <code>measurements/capture_20261210_133259.jpg</code>. The pads
+use a 0.15mm local clearance and 0.6mm vias to the routed B.Cu nets.
+Order ENIG or another wear-resistant finish; bare HASL copper is not a
+suitable long-term spring-contact surface.</p>
+</li>
+<li>
 <p>FS8205A (SOT-23-6): 1=S1, 2/5=D12 (internally common drain), 3=S2,
 4=G2, 6=G1. S1 connects to raw cell negative, S2 connects to pack
 ground, and the two sources therefore disconnect the load in series.</p>
@@ -2033,7 +2076,7 @@ library provides them.</p>
 <div class="content">
 <img src="results/docs/assets/pb3-replacement-render-iso.png" alt="pb3 replacement render iso">
 </div>
-<div class="title">Figure 19. Isometric render of the replacement board</div>
+<div class="title">Figure 20. Isometric render of the replacement board</div>
 </div>
 <div class="paragraph">
 <p>The STL feeds <code>openscad/pb3-fit-check.scad</code> — see "Mechanical Design
@@ -2083,7 +2126,7 @@ behind the <code>.glb</code> export used for the mechanical fit-check.</p>
 <div class="content">
 <img src="results/docs/assets/PB3Architecture.png" alt="PB3Architecture">
 </div>
-<div class="title">Figure 20. <code>PB3Architecture</code></div>
+<div class="title">Figure 21. <code>PB3Architecture</code></div>
 </div>
 <div class="paragraph">
 <p><a href="PB3Architecture.svg">SVG</a>
@@ -2153,8 +2196,9 @@ print test: <code>cad/pb3-replacement-board.stl</code> (converted from
 <code>kicad/pb3-replacement.glb</code>, see "Circuit Design &amp; Emulation") is
 imported into the same envelope model. The board fitting entirely
 inside the transparent walls confirms the KiCad layout matches the
-physically-verified envelope. It does not include the pouch cell,
-printed shell, USB receptacle body, or AIWA blade insert.</p>
+physically-verified envelope. It does not include the pouch cell or
+printed shell. The deck contact geometry is represented by two
+5×1mm F.Cu pads.</p>
 </div>
 <div class="paragraph">
 <p><code>kicad/pb3-replacement.step</code> and <code>.glb</code> are raw board exports for MCAD
@@ -3782,7 +3826,7 @@ is the canonical build recipe. Container definitions live in
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-10 12:36:07 UTC
+Last updated 2026-12-10 13:44:46 UTC
 </div>
 </div>
 </body>

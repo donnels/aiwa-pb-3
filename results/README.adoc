@@ -32,8 +32,9 @@ print test: `cad/pb3-replacement-board.stl` (converted from
 `kicad/pb3-replacement.glb`, see "Circuit Design & Emulation") is
 imported into the same envelope model. The board fitting entirely
 inside the transparent walls confirms the KiCad layout matches the
-physically-verified envelope. It does not include the pouch cell,
-printed shell, USB receptacle body, or AIWA blade insert.
+physically-verified envelope. It does not include the pouch cell or
+printed shell. The deck contact geometry is represented by two
+5×1mm F.Cu pads.
 
 `kicad/pb3-replacement.step` and `.glb` are raw board exports for MCAD
 and 3D tools. They contain component models only when the KiCad 3D model

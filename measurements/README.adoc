@@ -59,6 +59,22 @@ image::IMG_9384.jpeg[]
 .battery holder inside view
 image::IMG_9385.jpeg[]
 
+== Deck Contact Strips
+
+.Microscope view with 5mm scale
+image::capture_20261210_133259.jpg[]
+
+The contact pair measures approximately:
+
+* strip length: 5.0mm
+* strip width: 1.0mm
+* gap: 0.16mm
+* center-to-center pitch: 1.16mm
+
+The 5.0mm length is the on-screen microscope scale. Width and gap are
+pixel-derived from that scale. `J2` on the PCB therefore uses two
+5×1mm exposed F.Cu pads on a 1.16mm pitch.
+
 == Free Training & Docs
 
 * https://github.com/ad-si/awesome-3d-printing[awesome-3d-printing] —

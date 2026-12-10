@@ -13,6 +13,7 @@ SOURCES = [
     ROOT / "research/PB-3g.jpg",
     ROOT / "research/PB-S5a.jpg",
     *sorted((ROOT / "measurements").glob("*.jpeg")),
+    ROOT / "measurements/capture_20261210_133259.jpg",
     ROOT / "results/cad/pb3-pack.png",
     ROOT / "results/cad/pb3-fit-check.png",
     ROOT / "results/diagrams/PB3Architecture.png",
