@@ -14,7 +14,6 @@ on:
       - "**/kibot.yaml"
       - "**/*.cir"
       - "containers/**"
-      - "results/**"
       - ".github/workflows/build.yml"
   workflow_dispatch:
 
@@ -22,6 +21,10 @@ permissions:
   contents: write
   pages: write
   id-token: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
   DEBUG: true
@@ -124,7 +127,11 @@ jobs:
             -v "$PWD/kicad":/work:ro \
             -v "$PWD/results/circuit":/results \
             aiwa-pb3-ngspice \
-            -b -o /results/pb3-architecture-sizing.log /work/pb3-architecture-sizing.cir
+            -b -o /results/pb3-architecture-sizing.raw.log /work/pb3-architecture-sizing.cir
+          grep -E '^(vout_avg|vout_min|vout_max|vbat[[:space:]]|load_current)' \
+            results/circuit/pb3-architecture-sizing.raw.log \
+            > results/circuit/pb3-architecture-sizing.log
+          rm results/circuit/pb3-architecture-sizing.raw.log
           grep -E 'vout_|load_current|vbat' results/circuit/pb3-architecture-sizing.log
       - name: Build AsciiDoc
         run: |
@@ -141,6 +148,11 @@ jobs:
           [[ "$DEBUG" == "true" ]] && ls -lh results/docs/
       - name: Commit all outputs
         run: |
+          git fetch origin main
+          if [[ "$GITHUB_SHA" != "$(git rev-parse origin/main)" ]]; then
+            echo "A newer main exists; skip stale generated outputs."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           [[ "$DEBUG" == "true" ]] && echo "=== Adding all generated files ==="

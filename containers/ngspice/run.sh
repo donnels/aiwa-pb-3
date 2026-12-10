@@ -9,4 +9,9 @@ docker run --rm \
   -v "${repo_root}/kicad:/work:ro" \
   -v "${repo_root}/results/circuit:/results" \
   aiwa-pb3-ngspice \
-  -b -o /results/pb3-architecture-sizing.log /work/pb3-architecture-sizing.cir
+  -b -o /results/pb3-architecture-sizing.raw.log /work/pb3-architecture-sizing.cir
+
+grep -E '^(vout_avg|vout_min|vout_max|vbat[[:space:]]|load_current)' \
+  "${repo_root}/results/circuit/pb3-architecture-sizing.raw.log" \
+  > "${repo_root}/results/circuit/pb3-architecture-sizing.log"
+rm "${repo_root}/results/circuit/pb3-architecture-sizing.raw.log"

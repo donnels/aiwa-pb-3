@@ -1,51 +1,5 @@
-
-Note: No compatibility mode selected!
-
-
-Circuit: * stage 1: pb-3 architecture sizing model. decides topology/values before
-
-Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
-
-
-Initial Transient Solution
---------------------------
-
-Node                                   Voltage
-----                                   -------
-usb                                          5
-vbus                                   4.79032
-bat                                        3.7
-bms                                        3.7
-vin                                        3.7
-vraw                                         2
-vout                                    1.9802
-bbuck#branch                          -0.19802
-vbat#branch                           0.419355
-vusb#branch                          -0.419355
-
-
-No. of Data Rows : 10008
-
-  Measurements for Transient Analysis
-
 vout_avg            =  1.980198e+00 from=  5.000000e+00 to=  1.000000e+01
 vout_min            =  1.980198e+00 at=  1.000000e+01
 vout_max            =  1.980198e+00 at=  1.000000e+01
 vbat                =  3.700000e+00
 load_current        =  1.98020e-01
-
-
-Total analysis time (seconds) = 0.049
-
-Total elapsed time (seconds) = 0.066 
-
-Total DRAM available = 14798.215 MB.
-DRAM currently available = 1675.711 MB.
-Maximum ngspice program size =   22.152 MB.
-Current ngspice program size =   11.570 MB.
-
-Shared ngspice pages =    9.641 MB.
-Text (code) pages =    5.430 MB.
-Stack = 0 bytes.
-Library pages =    2.398 MB.
-
