@@ -2,7 +2,7 @@
 Note: No compatibility mode selected!
 
 
-Circuit: * pb-3 system-level emulation.
+Circuit: * stage 1: pb-3 architecture sizing model. decides topology/values before
 
 Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
 
@@ -35,17 +35,17 @@ vbat                =  3.700000e+00
 load_current        =  1.98020e-01
 
 
-Total analysis time (seconds) = 0.028
+Total analysis time (seconds) = 0.016
 
-Total elapsed time (seconds) = 0.032 
+Total elapsed time (seconds) = 0.018 
 
-Total DRAM available = 15989.699 MB.
-DRAM currently available = 8860.473 MB.
-Maximum ngspice program size =   22.145 MB.
-Current ngspice program size =   12.387 MB.
+Total DRAM available = 15983.008 MB.
+DRAM currently available = 9266.422 MB.
+Maximum ngspice program size =   22.156 MB.
+Current ngspice program size =   12.363 MB.
 
-Shared ngspice pages =   10.457 MB.
+Shared ngspice pages =   10.426 MB.
 Text (code) pages =    5.430 MB.
 Stack = 0 bytes.
-Library pages =    2.398 MB.
+Library pages =    2.402 MB.
 
