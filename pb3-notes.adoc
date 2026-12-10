@@ -103,7 +103,9 @@ The rendered fit gauge is shown in the Mechanical Design section.
 == Living CAD + Automation
 * `openscad/pb3-pack.scad` is the print gauge. Version is embossed on the block so prints always tell you which assumption set they follow.
 * `kicad/pb3-replacement.kicad_pro` (plus `.kicad_sch`/`.kicad_pcb`) tracks the electrical build. It is tagged V0.1 in the title blocks so KiCad exports line up with the physical gauges.
-* `.github/workflows/cad-build.yml` is the single entry workflow. Jobs: `openscad`, `plantuml`, `kicad` → `publish` which copies artifacts into `docs/generated/` and commits.
+* `.github/workflows/build.yml` is the single build workflow. It renders
+  KiCad, OpenSCAD, PlantUML, and AsciiDoc in one job and writes generated
+  files under `results/`.
 
 == Reverse-Engineering Workflow
 . De-pot a PB-3 with heat and patience. Photograph each layer.
@@ -171,7 +173,7 @@ TPS62200 board until Stage 2 or the bench confirms it too.
 
 *Documentation*
 * Export schematic PDFs and BOM straight from KiCad.
-* Keep PlantUML diagrams in `images/` so architecture matches the board.
+* Keep PlantUML diagrams in `diagrams/` so architecture matches the board.
 
 == Open Questions
 * Do any decks sniff a third pin? Need proof before adding logic.

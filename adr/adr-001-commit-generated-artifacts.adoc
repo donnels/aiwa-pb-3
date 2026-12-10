@@ -70,7 +70,7 @@ Commit generated artifacts next to their source files.
 Source directories commit their outputs:
 
 - `openscad/*.{stl,png}` — rendered models
-- `images/*.{png,svg}` — diagram exports  
+- `results/diagrams/*.{png,svg}` — diagram exports
 - `kicad/*.{pdf,svg}` — schematic/board renders
 
 CI workflow updated to:

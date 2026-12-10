@@ -14,18 +14,8 @@ AsciiDoc embeds outputs from OpenSCAD and PlantUML. Files must exist before `asc
 
 Single `render` job, sequential steps, one commit.
 
-[source,yaml]
-----
-jobs:
-  render:
-    steps:
-      - Render KiCad → *.pdf, *.svg, *.step, *.glb, *-render-*.png
-      - Convert board GLB → *.stl (for the OpenSCAD fit-check)
-      - Render OpenSCAD → *.stl, *.png
-      - Render PlantUML → *.svg, *.png
-      - Build AsciiDoc → results/docs/*.{html,pdf}
-      - Commit all outputs
-----
+The pipeline is explicit: one KiCad project, two OpenSCAD models, one
+PlantUML diagram, and one book. No repository-wide discovery loops.
 
 KiCad now runs first: `openscad/pb3-fit-check.scad` imports a board STL
 converted from the KiCad STEP/GLB export, so that conversion must exist
@@ -78,19 +68,9 @@ Jobs = parallelism or isolation. This is a **pipeline**: KiCad → OpenSCAD → 
 
 == Pattern
 
-[source,yaml]
-----
-- name: Render Tool
-  run: |
-    [[ "$DEBUG" == "true" ]] && echo "=== Finding files ==="
-    for f in $(find . -name "*.ext"); do
-      docker run --rm -v "$PWD":/w $IMG tool -o output $f
-    done
-----
-
-All tools follow same structure:
-1. Find source files
-2. Render with Docker container
-3. Write generated files under `results/`
+All tools follow the same structure:
+1. Run the named source through a pinned container
+2. Write generated files under `results/`
+3. Commit generated files after all checks pass
 
 Final step adds all outputs, commits once.

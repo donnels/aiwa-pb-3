@@ -18,6 +18,23 @@ living electrical design for the replacement pack: a 68×17.8×8mm board that
 takes USB-C 5V in and delivers a regulated 2.0V deck rail from a 1S
 LiPo cell.
 
+== Open the Project
+
+. Open `pb3-replacement.kicad_pro`.
+. Open the schematic editor for the circuit.
+. Press *F8* to open the PCB from the schematic.
+. Use the 3D Viewer to inspect the board outline.
+. Run *Inspect → Electrical Rules Checker* for the schematic.
+. Run *Inspect → Design Rules Checker* for the PCB.
+
+Project files:
+
+* `.kicad_pro` — project settings
+* `.kicad_sch` — schematic
+* `.kicad_pcb` — footprint placement and copper
+* `kibot.yaml` — repeatable fabrication/export recipe
+* `pb3-architecture-sizing.cir` — simplified ngspice model
+
 == Component Selection
 
 Each part below was picked from the candidates surveyed in

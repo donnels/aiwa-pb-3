@@ -19,7 +19,6 @@ Use extension suffixes to signal file role:
 *AsciiDoc:*
 - `.asciidoc` = main documentation (entry points)
 - `.adoc` = include fragments (not standalone)
-- `includes/*.adoc` = shared fragments (glossary, copyright, formatting macros)
 
 *PlantUML:*
 - `.plantuml` = diagrams to render
@@ -42,10 +41,10 @@ Use extension suffixes to signal file role:
 - Glob `*.adoc` catches 47 files
 - New contributor: "Which one do I read?"
 
-*Separate directories*::
-+ Clear grouping: `main/`, `includes/`
-- Breaks locality (main doc far from includes)
-- Path references fragile
+*Separate source and output directories*::
++ Clear grouping
+- Repeats the project shape
+- More path coordination
 
 *Metadata in filename*::
 + Example: `README.main.adoc`
@@ -58,7 +57,7 @@ Use extension suffixes to signal file role:
 
 + `find . -name "*.asciidoc"` → main docs only
 + `find . -name "*.plantuml"` → diagrams to render
-+ CI glob: `images/*.plantuml` (ignores `common.puml` style)
++ The source lives at `diagrams/*.plantuml`.
 + New contributor sees `README.asciidoc` and knows: "Start here"
 + Include detection: `grep "^include::" *.adoc` finds fragments
 + Clear intent: `.asciidoc` = public, `.adoc` = internal
@@ -81,9 +80,7 @@ README.asciidoc                      ← main doc (read this first)
 pb3-notes.adoc                       ← included design notebook
 adr/README.adoc                      ← include fragment (embedded in parent)
 adr/adr-001-foo.adoc                 ← include fragment
-includes/include-glossary.adoc       ← shared fragment (glossary)
-
-images/pb3-architecture.plantuml     ← render this
+diagrams/pb3-architecture.plantuml   ← render this
 
 openscad/pb3-pack.scad             ← render this
 openscad/include-pb3-envelope.scad ← library (skip rendering)
@@ -95,7 +92,6 @@ results/cad/pb3-pack.stl          ← generated output
 
 ```
 results/docs/            ← HTML/PDF from AsciiDoc
-includes/                ← Shared AsciiDoc fragments (glossary, copyright, macros)
 results/cad/             ← OpenSCAD outputs
 results/diagrams/        ← PlantUML outputs
 results/kicad/           ← KiCad and fabrication outputs
@@ -106,15 +102,16 @@ beside source files.
 
 == CI Impact
 
-Workflows use extension filters:
+The workflow names current sources explicitly. If the project grows,
+extension filters may be used within a feature directory:
 
 ```yaml
-for f in images/*.plantuml; do  # not *.puml
+for f in diagrams/*.plantuml; do
   plantuml "$f"
 done
 
-for f in openscad/*.scad; do
-  [[ "$(basename "$f")" =~ ^include- ]] && continue  # skip libraries
+for f in openscad/pb3-pack.scad openscad/pb3-fit-check.scad; do
+  base="$(basename "$f" .scad)"
   openscad -o "results/cad/${base}.stl" "$f"
   openscad -o "results/cad/${base}.png" "$f"
 done

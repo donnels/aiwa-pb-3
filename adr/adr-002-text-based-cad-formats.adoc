@@ -76,7 +76,7 @@ Use text-based formats for all CAD and documentation:
 
 - CI auto-generates viewable outputs (PNG, STL, PDF) from text sources
 - Commit both source and renders (ADR-001)
-- Include examples in repo (`images/pb3-architecture.plantuml` as template)
+- Include examples in repo (`diagrams/pb3-architecture.plantuml` as template)
 - LLMs can write PlantUML/OpenSCAD from specs (reverse engineering ally)
 
 == Examples

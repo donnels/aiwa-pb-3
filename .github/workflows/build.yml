@@ -5,8 +5,7 @@ on:
     branches: [main]
     paths:
       - "**/*.scad"
-      - "**/*.plantuml"
-      - "**/*.puml"
+      - "diagrams/**"
       - "**/*.asciidoc"
       - "**/*.adoc"
       - "**/*.kicad_pcb"
@@ -47,14 +46,8 @@ jobs:
           docker run --rm -v "$PWD":/w -w /w/kicad "$IMG_KICAD" \
             kicad-cli sch export svg -o /w/results/kicad pb3-replacement.kicad_sch
           mv results/kicad/pb3-replacement.svg results/kicad/pb3-replacement-schematic.svg
-          [[ "$DEBUG" == "true" ]] && echo "=== Finding KiCad projects with kibot.yaml ==="
-          [[ "$DEBUG" == "true" ]] && find . -name "kibot.yaml"
-          for cfg in $(find . -name "kibot.yaml"); do
-            dir=$(dirname "$cfg")
-            [[ "$DEBUG" == "true" ]] && echo "Rendering KiCad project in: $dir"
-            docker run --rm -v "$PWD":/w -w "/w/$dir" "$IMG_KICAD" \
-              kibot -c kibot.yaml -d /w/results/kicad -s all
-          done
+          docker run --rm -v "$PWD":/w -w /w/kicad "$IMG_KICAD" \
+            kibot -c kibot.yaml -d /w/results/kicad -s all
           # KiBot 1.x reports KiCad 9 mask layers as unused and skips them.
           docker run --rm -v "$PWD":/w "$IMG_KICAD" \
             kicad-cli pcb export gerber -l F.Mask \
@@ -103,12 +96,8 @@ jobs:
       - name: Render OpenSCAD
         run: |
           mkdir -p results/cad
-          [[ "$DEBUG" == "true" ]] && echo "=== Finding .scad files ==="
-          [[ "$DEBUG" == "true" ]] && find . -name "*.scad" ! -name "include-*.scad"
-          for f in $(find . -name "*.scad" ! -name "include-*.scad"); do
-            dir=$(dirname "$f")
+          for f in openscad/pb3-pack.scad openscad/pb3-fit-check.scad; do
             base=$(basename "$f" .scad)
-            [[ "$DEBUG" == "true" ]] && echo "Rendering: $f -> ${dir}/${base}.{stl,png}"
             docker run --rm -v "$PWD":/w "$IMG_SCAD" \
               openscad -o "/w/results/cad/${base}.stl" "/w/$f" &
             docker run --rm -v "$PWD":/w "$IMG_SCAD" \
@@ -121,16 +110,10 @@ jobs:
       - name: Render PlantUML
         run: |
           mkdir -p results/diagrams
-          [[ "$DEBUG" == "true" ]] && echo "=== Finding .plantuml/.puml files ==="
-          [[ "$DEBUG" == "true" ]] && find . -name "*.plantuml" -o -name "*.puml"
-          for f in $(find . -name "*.plantuml" -o -name "*.puml"); do
-            dir=$(dirname "$f")
-            [[ "$DEBUG" == "true" ]] && echo "Rendering: $f -> ${dir}/{svg,png}"
-            docker run --rm -v "$PWD":/w "$IMG_PUML" \
-              plantuml -tsvg -o "/w/results/diagrams" "/w/$f"
-            docker run --rm -v "$PWD":/w "$IMG_PUML" \
-              plantuml -tpng -o "/w/results/diagrams" "/w/$f"
-          done
+          docker run --rm -v "$PWD":/w "$IMG_PUML" \
+            plantuml -tsvg -o "/w/results/diagrams" /w/diagrams/pb3-architecture.plantuml
+          docker run --rm -v "$PWD":/w "$IMG_PUML" \
+            plantuml -tpng -o "/w/results/diagrams" /w/diagrams/pb3-architecture.plantuml
           [[ "$DEBUG" == "true" ]] && echo "=== Generated PlantUML files ==="
           [[ "$DEBUG" == "true" ]] && find . \( -name "*.svg" -o -name "*.png" \) ! -path "./docs/*"
       - name: "Run circuit simulation (Stage 1: architecture sizing)"
@@ -148,16 +131,12 @@ jobs:
           mkdir -p results/docs
           docker run --rm -v "$PWD":/w -w /w aiwa-pb3-trimesh \
             /w/containers/trimesh/prepare-doc-images.py
-          [[ "$DEBUG" == "true" ]] && echo "=== Finding .asciidoc files ==="
-          [[ "$DEBUG" == "true" ]] && find . -name '*.asciidoc'
-          for f in $(find . -name '*.asciidoc'); do
-            base=$(basename "$f" .asciidoc)
-            [[ "$DEBUG" == "true" ]] && echo "Building: $f -> results/docs/${base}.{html,pdf}"
-            docker run --rm -v "$PWD":/w "$IMG_ADOC" \
-              asciidoctor -r asciidoctor-diagram -o "/w/results/docs/${base}.html" "/w/$f"
-            docker run --rm -v "$PWD":/w "$IMG_ADOC" \
-              asciidoctor-pdf -r asciidoctor-diagram -o "/w/results/docs/${base}.pdf" "/w/$f"
-          done
+          docker run --rm -v "$PWD":/w "$IMG_ADOC" \
+            asciidoctor -r asciidoctor-diagram \
+            -o /w/results/docs/README.html /w/README.asciidoc
+          docker run --rm -v "$PWD":/w "$IMG_ADOC" \
+            asciidoctor-pdf -r asciidoctor-diagram \
+            -o /w/results/docs/README.pdf /w/README.asciidoc
           [[ "$DEBUG" == "true" ]] && echo "=== Generated docs ==="
           [[ "$DEBUG" == "true" ]] && ls -lh results/docs/
       - name: Commit all outputs

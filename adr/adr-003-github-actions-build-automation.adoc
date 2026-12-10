@@ -3,6 +3,13 @@
 Date: 2025-12-12 +
 Status: Superseded by ADR-006 (single job pipeline)
 
+[NOTE]
+====
+Historical record. The current workflow is
+`.github/workflows/build.yml`. The `cad-build.yml` names below describe
+the superseded design.
+====
+
 == Context
 
 Generated artifacts (PNG, STL, PDF) must stay synchronized with source files. Manual builds fail. Developers forget to regenerate. Wrong versions ship. "It works on my machine" breaks collaboration.
@@ -79,7 +86,7 @@ No local build scripts as primary workflow.
 *Mitigations:*
 
 - VS Code extensions preview PlantUML/OpenSCAD during editing (instant feedback)
-- Actions trigger only on paths: `openscad/**`, `images/**`, `kicad/**` (skip unrelated commits)
+- Actions trigger only on paths: `openscad/**`, `diagrams/**`, `kicad/**` (skip unrelated commits)
 - Local Docker containers available for manual iteration (same images CI uses)
 - Workflow continues on job failure: `continue-on-error: true` (partial build better than none)
 

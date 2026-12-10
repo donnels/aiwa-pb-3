@@ -29,13 +29,15 @@ outputs:
     dir: fabrication
     options:
       format: CSV
-  - name: pcb_svg
+  - name: pcb_preview
     comment: PB-3 board preview
-    type: svg_pcb_print
+    type: pcb_print
     dir: .
     options:
+      format: SVG
       output: pb3-replacement-board.svg
-      layers:
-        - layer: F.Cu
-        - layer: F.SilkS
-        - layer: Edge.Cuts
+      pages:
+        - layers:
+            - F.Cu
+            - F.SilkS
+            - Edge.Cuts

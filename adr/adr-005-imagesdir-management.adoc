@@ -13,7 +13,7 @@ README.asciidoc assembles multiple `.adoc` fragments that contain images. Each f
 Problem: image paths break when included.
 
 Example:
-- `images/README.adoc` contains `image::diagram.png[]`.
+- `diagrams/README.adoc` contains `image::PB3Architecture.png[]`.
 - Standalone: reads from `../results/diagrams/`.
 - Included: reads from `results/diagrams/`.
 
@@ -61,7 +61,7 @@ paths such as `../results/kicad`; the assembled book uses
 *Absolute paths in image macros*::
 + Works both standalone and included
 - Fragile (breaks on repo rename)
-- Verbose: `image::images/diagram.png[]` everywhere
+- Verbose: `image::diagrams/diagram.png[]` everywhere
 - Not idiomatic AsciiDoc
 
 *Duplicate files*::
@@ -85,9 +85,9 @@ paths such as `../results/kicad`; the assembled book uses
 *Positive:*
 
 + Single source: one `.adoc` file, two render contexts
-+ Standalone works: `images/README.adoc` previews correctly on GitHub
++ Standalone works: `diagrams/README.adoc` previews correctly on GitHub
 + Book works: `README.asciidoc` assembles all fragments with correct image paths
-+ No path duplication: `image::foo.png[]` not `image::images/foo.png[]`
++ No path duplication: `image::foo.png[]` not `image::diagrams/foo.png[]`
 + Graceful fallback: if `:flag-book:` not set, standalone mode assumed
 + Restores state: `:imagesdir-save:` preserves any parent setting
 
@@ -101,7 +101,6 @@ paths such as `../results/kicad`; the assembled book uses
 
 - Document pattern in ADR (this file)
 - CI-generated READMEs include pattern automatically
-- Template in `includes/include-toc-standalone.adoc` for manual fragments
 - Lint rule: fail if `:imagesdir:` changed without restore
 
 == Pattern
@@ -149,11 +148,10 @@ paths such as `../results/kicad`; the assembled book uses
 - `measurements/README.adoc`
 
 *CI-generated:*
-- `images/README.adoc`
+- `diagrams/README.adoc`
 - `openscad/README.adoc`
 
 *Template:*
-- `includes/include-toc-standalone.adoc` (provides ifdef block)
 
 == Why Save/Restore
 

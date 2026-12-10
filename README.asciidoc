@@ -27,6 +27,17 @@ still needs bench testing before connection to a Walkman.
 The board is ready for a prototype fabrication run. The complete pack
 is not ready for deck installation.
 
+== Repository Map
+
+* `research/` — archived source evidence and datasheets
+* `measurements/` — original-pack photos and dimensions
+* `kicad/` — schematic, PCB, and simulation
+* `openscad/` — physical envelope and fit model
+* `diagrams/` — PlantUML source
+* `containers/` — local helper tools
+* `results/` — all generated output
+* `adr/` — short records of build and design decisions
+
 == Specs
 
 |===
@@ -53,16 +64,13 @@ outputs. Each step is one `README.adoc`, included here in order.
 . *Research* — collect teardown photos, forum knowledge, and IC datasheets.
 . *Measurements* — caliper the original pack and derive the mechanical envelope.
 . *Design Notebook* — turn research and measurements into requirements.
-. *KiCad Hello World* — prove the KiCad → KiBot → CI toolchain on a known-good project.
 . *Mechanical Design* — OpenSCAD fit-check model of the envelope.
 . *Circuit Design & Emulation* — KiCad schematic, component selection, ngspice model.
 . *Architecture Diagrams* — PlantUML system diagrams.
 . *Results* — generated files, checks, limits, and the remaining tests.
 
 To inspect the design in KiCad, open
-`kicad/pb3-replacement.kicad_pro`. Open
-`kicad-hello-world/batteryPack.kicad_pro` first if you are new to the
-KiCad project workflow.
+`kicad/pb3-replacement.kicad_pro`.
 
 == Step 1: Research
 
@@ -76,23 +84,19 @@ include::measurements/README.adoc[leveloffset=+2]
 
 include::pb3-notes.adoc[leveloffset=+2]
 
-== Step 4: KiCad Hello World
-
-include::kicad-hello-world/README.adoc[leveloffset=+2]
-
-== Step 5: Mechanical Design (OpenSCAD)
+== Step 4: Mechanical Design (OpenSCAD)
 
 include::openscad/README.adoc[leveloffset=+2]
 
-== Step 6: Circuit Design & Emulation (KiCad)
+== Step 5: Circuit Design & Emulation (KiCad)
 
 include::kicad/README.adoc[leveloffset=+2]
 
-== Step 7: Architecture Diagrams
+== Step 6: Architecture Diagrams
 
-include::images/README.adoc[leveloffset=+2]
+include::diagrams/README.adoc[leveloffset=+2]
 
-== Step 8: Results & Compliance
+== Step 7: Results
 
 include::results/README.adoc[leveloffset=+2]
 

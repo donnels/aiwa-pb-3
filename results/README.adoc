@@ -52,13 +52,6 @@ of the same design. The remaining electrical proof is physical bench
 test: charge current, load regulation, temperature, ripple, and BMS
 cutoff.
 
-== Toolchain Proof
-
-`kicad/batteryPack-schematic.pdf`, `batteryPack-pcb-top.svg`, and
-`batteryPack-pcb-bottom.svg` are the outputs of the "KiCad Hello World"
-toolchain check: the same KiCad → KiBot → CI pipeline used above, proven
-on a known-good sample project first.
-
 == Free Training & Docs
 
 * https://docs.github.com/en/actions[GitHub Actions documentation] — the
