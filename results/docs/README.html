@@ -1800,18 +1800,14 @@ That checks the same reference designators and values that get
 fabricated, closing the gap that Stage 1 leaves open.</p>
 </div>
 <div class="paragraph">
-<p><code>pb3-replacement.kicad_sch</code> is now a real, pin-wired schematic instead of
-a block/documentation diagram: every component is a real KiCad library
-symbol (embedded in <code>lib_symbols</code>), and every pin is tied to its net via a
-same-named global label placed at the pin, reusing the exact net names
-already routed on the PCB (<code>VBUS</code>, <code>VBAT</code>, <code>VBAT_RAW_NEG</code>, <code>GND</code>,
-<code>OD</code>/<code>OC</code>) plus new nets for the passives the PCB was missing (see "PCB
-Routing" below). <code>kicad-cli sch erc</code> on this schematic reports <strong>0
-errors</strong> (down from 19 dangling/unconnected errors on the old block
-diagram); the remaining ~40 warnings are expected/documented — footprint
-library-table warnings from running outside a configured KiCad project,
-the intentionally unused TD/status nets and off-grid cosmetic placements
-from the label-per-pin layout strategy.</p>
+<p><code>pb3-replacement.kicad_sch</code> is laid out as a circuit: USB-C on the left,
+charger and protection in the middle, buck regulator and deck output on
+the right. Signals inside each block use visible wires. Power rails and
+ground remain explicit across the page. Tiny net labels at hand-authored
+symbol pins preserve connectivity metadata; they are not the visual
+primary path. <code>kicad-cli sch erc</code> reports <strong>0 errors</strong>. The remaining
+warnings are KiCad library-table warnings from the container environment.
+The netlist remains identical to the previous label-only layout.</p>
 </div>
 <div class="paragraph">
 <p>Three of the schematic&#8217;s original `lib_id`s did not just lack wiring —

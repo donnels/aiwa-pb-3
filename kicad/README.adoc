@@ -104,18 +104,14 @@ below), `U3` (TPS62200), and `D1` (Zener) wherever such models exist.
 That checks the same reference designators and values that get
 fabricated, closing the gap that Stage 1 leaves open.
 
-`pb3-replacement.kicad_sch` is now a real, pin-wired schematic instead of
-a block/documentation diagram: every component is a real KiCad library
-symbol (embedded in `lib_symbols`), and every pin is tied to its net via a
-same-named global label placed at the pin, reusing the exact net names
-already routed on the PCB (`VBUS`, `VBAT`, `VBAT_RAW_NEG`, `GND`,
-`OD`/`OC`) plus new nets for the passives the PCB was missing (see "PCB
-Routing" below). `kicad-cli sch erc` on this schematic reports **0
-errors** (down from 19 dangling/unconnected errors on the old block
-diagram); the remaining ~40 warnings are expected/documented — footprint
-library-table warnings from running outside a configured KiCad project,
-the intentionally unused TD/status nets and off-grid cosmetic placements
-from the label-per-pin layout strategy.
+`pb3-replacement.kicad_sch` is laid out as a circuit: USB-C on the left,
+charger and protection in the middle, buck regulator and deck output on
+the right. Signals inside each block use visible wires. Power rails and
+ground remain explicit across the page. Tiny net labels at hand-authored
+symbol pins preserve connectivity metadata; they are not the visual
+primary path. `kicad-cli sch erc` reports **0 errors**. The remaining
+warnings are KiCad library-table warnings from the container environment.
+The netlist remains identical to the previous label-only layout.
 
 Three of the schematic's original `lib_id`s did not just lack wiring —
 they were **unresolvable against real KiCad libraries** and would have
